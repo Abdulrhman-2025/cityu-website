@@ -1,0 +1,2770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City University Malaysia – Student Referral</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f9;
+  color: #222;
+}
+
+/* HEADER */
+header {
+  background: #FFD700;
+  padding: 10px 0;
+  text-align: center;
+}
+
+header img { height: 90px; }
+
+/* LANGUAGE BUTTONS */
+nav button {
+  margin: 5px;
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #222;
+}
+
+/* SECTIONS */
+section {
+  max-width: 900px;
+  margin: auto;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+/* BOXES */
+.box, .card, .option-box {
+  background: #c40000;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin: 15px auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+  min-width: 150px;
+}
+
+/* STUDENT TYPE ROW */
+.student-type-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.student-type-row .box { margin: 0; }
+
+/* BUTTONS */
+button {
+  margin: 10px;
+  padding: 12px 22px;
+  background: #c40000;
+  color: #ffffff;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+/* FORM INPUTS */
+form input {
+  width: 90%;
+  max-width: 350px;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* QR IMAGE */
+.qr img {
+  width: 200px;
+  margin-top: 15px;
+}
+
+/* ABOUT IMAGES */
+.gallery-item {
+  width: 260px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* OVERLAY */
+.image-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.image-overlay img {
+  max-width: 90%;
+  max-height: 90%;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 30px;
+  color: white;
+  cursor: pointer;
+}
+
+#personalForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#personalForm input,
+#personalForm button {
+  width: 90%;
+  max-width: 350px;
+}
+
+
+.hidden { display: none; }
+
+.page2-boxes {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.toggle-box {
+  flex: 1;
+  padding: 14px;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(to right, #0b1c3d, #1f4fd8);
+  color: #fff;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.toggle-box:hover {
+  opacity: 0.9;
+}
+
+.toggle-box.active {
+  background: linear-gradient(to right, #8b0000, #ff1a1a);
+}
+
+/* MOBILE FIRST */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+section {
+  padding: 16px;
+}
+
+button, .box, .program-box {
+  width: 100%;
+  max-width: 100%;
+  font-size: 16px;
+}
+
+/* Flex rows stack on mobile */
+.student-type-row,
+.page2-boxes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Images scale */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* DESKTOP ENHANCEMENTS */
+@media (min-width: 768px) {
+  section {
+    padding: 32px;
+  }
+
+  .student-type-row,
+  .page2-boxes {
+    flex-direction: row;
+  }
+
+  button, .box, .program-box {
+    width: auto;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="Main-Official-Logo.png" alt="City University Logo">
+  <nav>
+    <button onclick="setLang('en')">English</button>
+    <button onclick="setLang('ar')">العربية</button>
+    <button onclick="setLang('bm')">Malay</button>
+  </nav>
+</header>
+
+<!-- PAGE 1 -->
+<section id="page1">
+  <h1 data-i18n="p1_title">Study Smarter in Malaysia</h1>
+  <p data-i18n="p1_text">
+    <b>City University Malaysia</b> offers industry-focused programmes with flexible pathways
+    for local and international students.
+  </p>
+<div class="box" onclick="showPage('page2')" data-i18n="about_btn">About CityU</div>
+  <div class="box" onclick="showPage('page3')" data-i18n="register_btn">Register Now</div>
+  
+  <img src="history-01.jpg" alt="City University History" style="width:100%; max-width:800px; margin-top:20px; border-radius:8px;">
+
+</section>
+
+<!-- PAGE 2 (ABOUT + HORIZONTAL GALLERY + Accordion Tables) -->
+<section id="page2" class="hidden">
+  <h2 data-i18n="about_title">About City University</h2>
+
+  <div class="page2-boxes">
+  <div class="toggle-box active"
+       onclick="togglePage2Section('gallerySection', this)"
+       data-i18n="gallery">
+    Gallery
+  </div>
+
+  <div class="toggle-box"
+       onclick="togglePage2Section('programSection', this)"
+       data-i18n="programs">
+    Programs
+  </div>
+</div>
+  
+ <button onclick="showPage('page1')" data-i18n="back">⬅ Back</button>
+
+  <div id="gallerySection" class="page2-section hidden">
+
+  <div class="gallery-wrapper">
+    <div class="gallery">
+      <img src="City university building 1.jpg" class="gallery-item" onclick="openImage(this)">
+      <img src="CityU-Cyberjaya-Campus-ariel.webp" class="gallery-item active" onclick="openImage(this)">
+      <img src="CityU-Transportation.webp" class="gallery-item" onclick="openImage(this)">
+      <img src="history-01.jpg" class="gallery-item" onclick="openImage(this)">
+      <img src="MACC-2025-1.webp" class="gallery-item" onclick="openImage(this)">
+    </div>
+  </div>
+
+</div>
+
+
+</script>
+
+
+<!-- PROGRAM SECTION START -->
+<div id="programSection" class="page2-section hidden">
+
+  <!-- PROGRAM CATEGORY BOXES -->
+<div style="
+  display:flex;
+  gap:15px;
+  margin:25px 0;
+  justify-content:space-between;
+  flex-wrap:nowrap;
+  
+">
+
+  <div class="program-box foundation" onclick="toggleTable('foundationTable')">
+  Foundation Programs
+</div>
+
+<div class="program-box diploma" onclick="toggleTable('diplomaTable')">
+  Diploma Programs
+</div>
+
+<div class="program-box bachelor" onclick="toggleTable('bachelorTable')">
+  Bachelor Programs
+</div>
+
+<div class="program-box master" onclick="toggleTable('masterTable')">
+  Master Programs
+</div>
+
+<div class="program-box doctorate" onclick="toggleTable('doctorateTable')">
+  Doctorate Programs
+</div>
+
+</div>
+
+<style>
+.program-box {
+  flex:1;
+  height:60px;
+  border:2px solid #000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  cursor:pointer;
+  background:#f9f9f9;
+  transition:0.2s;
+  text-align:center;
+}
+
+.program-box:hover {
+  background:#f5a623;
+  color:#fff;
+}
+
+.program-box {
+  color: #ffffff;
+  font-weight: bold;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+.program-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+/* GRADIENT COLORS (left → right) */
+
+/* Dark Blue */
+.program-box.foundation {
+  background: linear-gradient(to right, #0b1c3d, #1f4fd8);
+}
+
+/* Blue → Purple */
+.program-box.diploma {
+  background: linear-gradient(to right, #1f4fd8, #6a1bb9);
+}
+
+/* Purple → Magenta */
+.program-box.bachelor {
+  background: linear-gradient(to right, #6a1bb9, #a0006f);
+}
+
+/* Magenta → Dark Red */
+.program-box.master {
+  background: linear-gradient(to right, #a0006f, #c40000);
+}
+
+/* Strong Red */
+.program-box.doctorate {
+  background: linear-gradient(to right, #8b0000, #ff1a1a);
+}
+</style>
+
+
+    <!-- FOUNDATION -->
+<div id="foundationTable" class="hidden">
+  <table style="width:100%; border-collapse:collapse; margin-top:15px; font-size:14px;">
+    <tr style="background:#c40000; color:#ffffff;">
+      <th style="border:1px solid #000; padding:10px;" data-i18n="program">Program</th>
+      <th style="border:1px solid #000; padding:10px;" data-i18n="duration">Duration</th>
+      <th style="border:1px solid #000; padding:10px;" data-i18n="tuition_fee">Tuition Fee (USD)</th>
+    </tr>
+
+    <tr>
+  <td data-i18n="foundation_business" style="border:1px solid #000; padding:10px;">Foundation in Business</td>
+  <td style="border:1px solid #000; padding:10px;" data-i18n="year_1">1 Year</td>
+  <td style="border:1px solid #000; padding:10px;">2,666</td>
+</tr>
+
+<tr>
+  <td data-i18n="foundation_arts_communication" style="border:1px solid #000; padding:10px;">Foundation in Arts (Communication)</td>
+  <td style="border:1px solid #000; padding:10px;" data-i18n="year_1">1 Year</td>
+  <td style="border:1px solid #000; padding:10px;">2,622</td>
+</tr>
+
+<tr>
+  <td data-i18n="foundation_arts_english" style="border:1px solid #000; padding:10px;">Foundation in Arts (English)</td>
+  <td style="border:1px solid #000; padding:10px;" data-i18n="year_1">1 Year</td>
+  <td style="border:1px solid #000; padding:10px;">2,622</td>
+</tr>
+
+<tr>
+  <td data-i18n="foundation_arts_graphic" style="border:1px solid #000; padding:10px;">Foundation in Arts (Graphic Design & Multimedia)</td>
+  <td style="border:1px solid #000; padding:10px;" data-i18n="year_1">1 Year</td>
+  <td style="border:1px solid #000; padding:10px;">2,622</td>
+</tr>
+
+<tr>
+  <td data-i18n="foundation_arts_built_env" style="border:1px solid #000; padding:10px;">Foundation in Arts (Built Environment)</td>
+  <td style="border:1px solid #000; padding:10px;" data-i18n="year_1">1 Year</td>
+  <td style="border:1px solid #000; padding:10px;">2,622</td>
+</tr>
+
+<tr>
+  <td data-i18n="foundation_arts_fashion" style="border:1px solid #000; padding:10px;">Foundation in Arts (Fashion Design)</td>
+  <td style="border:1px solid #000; padding:10px;" data-i18n="year_1">1 Year</td>
+  <td style="border:1px solid #000; padding:10px;">2,622</td>
+</tr>
+
+<tr>
+  <td data-i18n="foundation_science" style="border:1px solid #000; padding:10px;">Foundation in Science</td>
+  <td style="border:1px solid #000; padding:10px;" data-i18n="year_1">1 Year</td>
+  <td style="border:1px solid #000; padding:10px;">2,622</td>
+</tr>
+
+<tr>
+  <td data-i18n="foundation_it" style="border:1px solid #000; padding:10px;">Foundation in Information Technology</td>
+  <td style="border:1px solid #000; padding:10px;" data-i18n="year_1">1 Year</td>
+  <td style="border:1px solid #000; padding:10px;">2,533</td>
+</tr>
+
+<tr>
+  <td data-i18n="foundation_arts_interior" style="border:1px solid #000; padding:10px;">Foundation in Arts (Interior Design)</td>
+  <td style="border:1px solid #000; padding:10px;" data-i18n="year_1">1 Year</td>
+  <td style="border:1px solid #000; padding:10px;">2,622</td>
+</tr>
+  </table>
+</div>
+<br>
+
+    <!-- DIPLOMA PROGRAMS TABLE -->
+
+<div id="diplomaTable" class="hidden">
+
+<table style="
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  text-align:center;
+  font-size:14px;
+">
+
+  <!-- TABLE HEADER -->
+  <tr style="background:#c40000; color:#ffffff;">
+    <th style="border:1px solid #000; padding:10px;" data-i18n="program">Program</th>
+    <th style="border:1px solid #000; padding:10px;" data-i18n="duration">Duration</th>
+    <th style="border:1px solid #000; padding:10px;" data-i18n="tuition_fee">Tuition Fee (USD)</th>
+  </tr>
+
+  <!-- 1 Diploma in Accounting -->
+  <tr>
+    <td data-i18n="diploma_accounting" style="border:1px solid #000; padding:10px;">Diploma in Accounting</td>
+    <td data-i18n="2_4_years" style="border:1px solid #000; padding:10px;">2.4 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_accounting" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,400</div>
+      <div data-i18n="year_2_accounting" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,126</div>
+      <div data-i18n="year_3_accounting" style="padding:8px;">Year 3: 1,254</div>
+    </td>
+  </tr>
+
+  <!-- 2 Diploma in Management -->
+  <tr>
+    <td data-i18n="diploma_management" style="border:1px solid #000; padding:10px;">Diploma in Management</td>
+    <td data-i18n="2_5_years" style="border:1px solid #000; padding:10px;">2.5 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_management" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,400</div>
+      <div data-i18n="year_2_management" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,126</div>
+      <div data-i18n="year_3_management" style="padding:8px;">Year 3: 1,194</div>
+    </td>
+  </tr>
+
+  <!-- 3 Diploma in Architectural Technology -->
+<tr>
+  <td data-i18n="diploma_arch_tech" style="border:1px solid #000; padding:10px;">Diploma in Architectural Technology</td>
+  <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+  <td style="border:1px solid #000; padding:0;">
+    <div data-i18n="year_1_arch_tech" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,400</div>
+    <div data-i18n="year_2_arch_tech" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,126</div>
+    <div data-i18n="year_3_arch_tech" style="padding:8px;">Year 3: 1,374</div>
+  </td>
+</tr>
+
+
+  <!-- 4 Diploma in Business Management -->
+  <tr>
+    <td data-i18n="diploma_business_mgmt" style="border:1px solid #000; padding:10px;">Diploma in Business Management</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_business_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,400</div>
+      <div data-i18n="year_2_business_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,126</div>
+      <div data-i18n="year_3_business_mgmt" style="padding:8px;">Year 3: 1,194</div>
+    </td>
+  </tr>
+
+  <!-- 5 Diploma in Civil Engineering -->
+  <tr>
+    <td data-i18n="diploma_civil_eng" style="border:1px solid #000; padding:10px;">Diploma in Civil Engineering</td>
+    <td data-i18n="2_5_years" style="border:1px solid #000; padding:10px;">2.5 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_civil_eng" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,400</div>
+      <div data-i18n="year_2_civil_eng" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,126</div>
+      <div data-i18n="year_3_civil_eng" style="padding:8px;">Year 3: 1,214</div>
+    </td>
+  </tr>
+
+  <!-- 6 Diploma in Culinary Arts -->
+  <tr>
+    <td data-i18n="diploma_culinary_arts" style="border:1px solid #000; padding:10px;">Diploma in Culinary Arts</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_culinary_arts" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,400</div>
+      <div data-i18n="year_2_culinary_arts" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,126</div>
+      <div data-i18n="year_3_culinary_arts" style="padding:8px;">Year 3: 1,794</div>
+    </td>
+  </tr>
+
+  <!-- 7 Diploma in Early Childhood Education -->
+  <tr>
+    <td data-i18n="diploma_early_child_edu" style="border:1px solid #000; padding:10px;">Diploma in Early Childhood Education</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_early_child_edu" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,488</div>
+      <div data-i18n="year_2_early_child_edu" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,204</div>
+      <div data-i18n="year_3_early_child_edu" style="padding:8px;">Year 3: 1,964</div>
+    </td>
+  </tr>
+
+  <!-- 8 Diploma in Early Childhood Education – ODL -->
+  <tr>
+    <td data-i18n="diploma_early_child_edu_odl" style="border:1px solid #000; padding:10px;">Diploma in Early Childhood Education – ODL</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_early_child_edu_odl" style="padding:8px; border-bottom:1px solid #000;">Year 1: 1,577</div>
+      <div data-i18n="year_2_early_child_edu_odl" style="padding:8px; border-bottom:1px solid #000;">Year 2: 1,577</div>
+      <div data-i18n="year_3_early_child_edu_odl" style="padding:8px;">Year 3: 1,666</div>
+    </td>
+  </tr>
+
+  <!-- 9 Diploma in Fashion Design -->
+  <tr>
+    <td data-i18n="diploma_fashion_design" style="border:1px solid #000; padding:10px;">Diploma in Fashion Design</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_fashion_design" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,560</div>
+      <div data-i18n="year_2_fashion_design" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,204</div>
+      <div data-i18n="year_3_fashion_design" style="padding:8px;">Year 3: 1,218</div>
+    </td>
+  </tr>
+
+ <!-- 10 Diploma in Graphic Design -->
+  <tr>
+    <td data-i18n="diploma_graphic_design" style="border:1px solid #000; padding:10px;">Diploma in Graphic Design</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_graphic_design" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,560</div>
+      <div data-i18n="year_2_graphic_design" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,266</div>
+      <div data-i18n="year_3_graphic_design" style="padding:8px;">Year 3: 1,626</div>
+    </td>
+  </tr>
+
+  <!-- 11 Diploma in Hotel Management -->
+  <tr>
+    <td data-i18n="diploma_hotel_mgmt" style="border:1px solid #000; padding:10px;">Diploma in Hotel Management</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_hotel_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,560</div>
+      <div data-i18n="year_2_hotel_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,226</div>
+      <div data-i18n="year_3_hotel_mgmt" style="padding:8px;">Year 3: 1,626</div>
+    </td>
+  </tr>
+
+  <!-- 12 Diploma in Human Resource Management -->
+  <tr>
+    <td data-i18n="diploma_hr_mgmt" style="border:1px solid #000; padding:10px;">Diploma in Human Resource Management</td>
+    <td data-i18n="2_5_years" style="border:1px solid #000; padding:10px;">2.5 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_hr_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,400</div>
+      <div data-i18n="year_2_hr_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,126</div>
+      <div data-i18n="year_3_hr_mgmt" style="padding:8px;">Year 3: 1,194</div>
+    </td>
+  </tr>
+
+  <!-- 13 Diploma in Information Technology -->
+  <tr>
+    <td data-i18n="diploma_it" style="border:1px solid #000; padding:10px;">Diploma in Information Technology</td>
+    <td data-i18n="2_5_years" style="border:1px solid #000; padding:10px;">2.5 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_it" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,400</div>
+      <div data-i18n="year_2_it" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,126</div>
+      <div data-i18n="year_3_it" style="padding:8px;">Year 3: 1,254</div>
+    </td>
+  </tr>
+
+  <!-- 14 Diploma in Interior Design -->
+  <tr>
+    <td data-i18n="diploma_interior_design" style="border:1px solid #000; padding:10px;">Diploma in Interior Design</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_interior_design" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,560</div>
+      <div data-i18n="year_2_interior_design" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,266</div>
+      <div data-i18n="year_3_interior_design" style="padding:8px;">Year 3: 1,626</div>
+    </td>
+  </tr>
+
+  <!-- 15 Diploma in Islamic Banking -->
+  <tr>
+    <td data-i18n="diploma_islamic_banking" style="border:1px solid #000; padding:10px;">Diploma in Islamic Banking</td>
+    <td data-i18n="2_5_years" style="border:1px solid #000; padding:10px;">2.5 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_islamic_banking" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,488</div>
+      <div data-i18n="year_2_islamic_banking" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,204</div>
+      <div data-i18n="year_3_islamic_banking" style="padding:8px;">Year 3: 1,964</div>
+    </td>
+  </tr>
+
+  <!-- 16 Diploma in Mass Communication -->
+  <tr>
+    <td data-i18n="diploma_mass_comm" style="border:1px solid #000; padding:10px;">Diploma in Mass Communication</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_mass_comm" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,488</div>
+      <div data-i18n="year_2_mass_comm" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,204</div>
+      <div data-i18n="year_3_mass_comm" style="padding:8px;">Year 3: 1,218</div>
+    </td>
+  </tr>
+
+  <!-- 17 Diploma in Mechanical Engineering -->
+  <tr>
+    <td data-i18n="diploma_mechanical_eng" style="border:1px solid #000; padding:10px;">Diploma in Mechanical Engineering</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_mechanical_eng" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,439</div>
+      <div data-i18n="year_2_mechanical_eng" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,160</div>
+      <div data-i18n="year_3_mechanical_eng" style="padding:8px;">Year 3: 1,480</div>
+    </td>
+  </tr>
+
+  <!-- 18 Diploma in Medical Laboratory Technology -->
+  <tr>
+    <td data-i18n="diploma_med_lab_tech" style="border:1px solid #000; padding:10px;">Diploma in Medical Laboratory Technology</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_med_lab_tech" style="padding:8px; border-bottom:1px solid #000;">Year 1: 11,579</div>
+      <div data-i18n="year_2_med_lab_tech" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,244</div>
+      <div data-i18n="year_3_med_lab_tech" style="padding:8px;">Year 3: 3,011</div>
+    </td>
+  </tr>
+
+  <!-- 19 Diploma in Nursing -->
+  <tr>
+    <td data-i18n="diploma_nursing" style="border:1px solid #000; padding:10px;">Diploma in Nursing</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_nursing" style="padding:8px; border-bottom:1px solid #000;">Year 1: 3,022</div>
+      <div data-i18n="year_2_nursing" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,784</div>
+      <div data-i18n="year_3_nursing" style="padding:8px;">Year 3: 3,450</div>
+    </td>
+  </tr>
+
+  <!-- 20 Diploma in Occupational Safety & Health -->
+  <tr>
+    <td data-i18n="diploma_osh" style="border:1px solid #000; padding:10px;">Diploma in Occupational Safety & Health</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_osh" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,947</div>
+      <div data-i18n="year_2_osh" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,708</div>
+      <div data-i18n="year_3_osh" style="padding:8px;">Year 3: 3,441</div>
+    </td>
+  </tr>
+
+  <!-- 21 Diploma in Office Management -->
+  <tr>
+    <td data-i18n="diploma_office_mgmt" style="border:1px solid #000; padding:10px;">Diploma in Office Management</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_office_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,400</div>
+      <div data-i18n="year_2_office_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,126</div>
+      <div data-i18n="year_3_office_mgmt" style="padding:8px;">Year 3: 1,214</div>
+    </td>
+  </tr>
+
+  <!-- 22 Diploma in Environmental Health -->
+  <tr>
+    <td data-i18n="diploma_env_health" style="border:1px solid #000; padding:10px;">Diploma in Environmental Health</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_env_health" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,947</div>
+      <div data-i18n="year_2_env_health" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,708</div>
+      <div data-i18n="year_3_env_health" style="padding:8px;">Year 3: 3,441</div>
+    </td>
+  </tr>
+
+  <!-- 23 Diploma in Corporate Communication -->
+  <tr>
+    <td data-i18n="diploma_corp_comm" style="border:1px solid #000; padding:10px;">Diploma in Corporate Communication</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_corp_comm" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,488</div>
+      <div data-i18n="year_2_corp_comm" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,204</div>
+      <div data-i18n="year_3_corp_comm" style="padding:8px;">Year 3: 1,218</div>
+    </td>
+  </tr>
+
+</table>
+</div>
+
+<!-- BACHELOR PROGRAMS TABLE -->
+<div id="bachelorTable" class="hidden">
+<table style="width:100%; border-collapse:collapse; margin-top:15px; text-align:center; font-size:14px;">
+
+  <!-- TABLE HEADER -->
+  <tr style="background:#c40000; color:#ffffff;">
+    <th style="border:1px solid #000; padding:10px;" data-i18n="program">Program</th>
+    <th style="border:1px solid #000; padding:10px;" data-i18n="duration">Duration</th>
+    <th style="border:1px solid #000; padding:10px;" data-i18n="tuition_fee">Tuition Fee (USD)</th>
+  </tr>
+
+  <!-- 1 Bachelor of Graphic Design (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_graphic_design" style="border:1px solid #000; padding:10px;">Bachelor of Graphic Design (Hons)</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_graphic_design" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,933</div>
+      <div data-i18n="year_2_graphic_design" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,733</div>
+      <div data-i18n="year_3_graphic_design" style="padding:8px;">Year 3: 3,253</div>
+    </td>
+  </tr>
+
+  <!-- 2 Bachelor of Applied Psychology (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_applied_psychology" style="border:1px solid #000; padding:10px;">Bachelor of Applied Psychology (Hons)</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_applied_psychology" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,933</div>
+      <div data-i18n="year_2_applied_psychology" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,733</div>
+      <div data-i18n="year_3_applied_psychology" style="padding:8px;">Year 3: 3,253</div>
+    </td>
+  </tr>
+
+  <!-- 3 Bachelor of Business Administration (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_business_admin" style="border:1px solid #000; padding:10px;">Bachelor of Business Administration (Hons)</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_business_admin" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,933</div>
+      <div data-i18n="year_2_business_admin" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,386</div>
+      <div data-i18n="year_3_business_admin" style="padding:8px;">Year 3: 2,026</div>
+    </td>
+  </tr>
+
+  <!-- 4 Bachelor of Business Administration (Hons) ODL -->
+  <tr>
+    <td data-i18n="bachelor_business_admin_odl" style="border:1px solid #000; padding:10px;">Bachelor of Business Administration (Hons) ODL</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_business_admin_odl" style="padding:8px; border-bottom:1px solid #000;">Year 1: 1,889</div>
+      <div data-i18n="year_2_business_admin_odl" style="padding:8px; border-bottom:1px solid #000;">Year 2: 1,889</div>
+      <div data-i18n="year_3_business_admin_odl" style="padding:8px;">Year 3: 1,889</div>
+    </td>
+  </tr>
+
+  <!-- 5 Bachelor of Communication (Hons) Corporate Communication -->
+  <tr>
+    <td data-i18n="bachelor_corp_comm" style="border:1px solid #000; padding:10px;">Bachelor of Communication (Hons) Corporate Communication</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_corp_comm" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,794</div>
+      <div data-i18n="year_2_corp_comm" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,226</div>
+      <div data-i18n="year_3_corp_comm" style="padding:8px;">Year 3: 2,832</div>
+    </td>
+  </tr>
+
+  <!-- 6 Bachelor of Communication (Hons) Mass Communication -->
+  <tr>
+    <td data-i18n="bachelor_mass_comm" style="border:1px solid #000; padding:10px;">Bachelor of Communication (Hons) Mass Communication</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_mass_comm" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,794</div>
+      <div data-i18n="year_2_mass_comm" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,226</div>
+      <div data-i18n="year_3_mass_comm" style="padding:8px;">Year 3: 3,223</div>
+    </td>
+  </tr>
+
+  <!-- 7 Bachelor of Computer Science (Hons) Software Engineering -->
+  <tr>
+    <td data-i18n="bachelor_cs_software_eng" style="border:1px solid #000; padding:10px;">Bachelor of Computer Science (Hons) Software Engineering</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_cs_software_eng" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,933</div>
+      <div data-i18n="year_2_cs_software_eng" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,386</div>
+      <div data-i18n="year_3_cs_software_eng" style="padding:8px;">Year 3: 3,213</div>
+    </td>
+  </tr>
+
+  <!-- 8 Bachelor of Education (Hons) TESL -->
+  <tr>
+    <td data-i18n="bachelor_education_tesl" style="border:1px solid #000; padding:10px;">Bachelor of Education (Hons) TESL</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_education_tesl" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,852</div>
+      <div data-i18n="year_2_education_tesl" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,293</div>
+      <div data-i18n="year_3_education_tesl" style="padding:8px;">Year 3: 2,845</div>
+    </td>
+  </tr>
+
+  <!-- 9 Bachelor of Information Technology (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_it" style="border:1px solid #000; padding:10px;">Bachelor of Information Technology (Hons)</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_it" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,933</div>
+      <div data-i18n="year_2_it" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,386</div>
+      <div data-i18n="year_3_it" style="padding:8px;">Year 3: 3,213</div>
+    </td>
+  </tr>
+
+    <!-- 10 Bachelor of Science (Hons) Accounting & Finance -->
+  <tr>
+    <td data-i18n="bachelor_accounting_finance" style="border:1px solid #000; padding:10px;">Bachelor of Science (Hons) Accounting & Finance</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_accounting_finance" style="padding:8px; border-bottom:1px solid #000;">Year 1: 3,055</div>
+      <div data-i18n="year_2_accounting_finance" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,083</div>
+      <div data-i18n="year_3_accounting_finance" style="padding:8px;">Year 3: 1,494</div>
+    </td>
+  </tr>
+
+  <!-- 11 Bachelor of Fashion Design (Hons) – Dual Award (France) -->
+  <tr>
+    <td data-i18n="bachelor_fashion_design" style="border:1px solid #000; padding:10px;">Bachelor of Fashion Design (Hons) – Dual Award (France)</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_fashion_design" style="padding:8px; border-bottom:1px solid #000;">Year 1: 3,422</div>
+      <div data-i18n="year_2_fashion_design" style="padding:8px; border-bottom:1px solid #000;">Year 2: 4,355</div>
+      <div data-i18n="year_3_fashion_design" style="padding:8px;">Year 3: 4,355</div>
+    </td>
+  </tr>
+
+  <!-- 12 Bachelor of Hospitality Management (Hons) – Vatel Dual Award -->
+  <tr>
+    <td data-i18n="bachelor_hospitality_mgmt" style="border:1px solid #000; padding:10px;">Bachelor of Hospitality Management (Hons) – Vatel Dual Award</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_hospitality_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 1: 3,055</div>
+      <div data-i18n="year_2_hospitality_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,500</div>
+      <div data-i18n="year_3_hospitality_mgmt" style="padding:8px;">Year 3: 3,114</div>
+    </td>
+  </tr>
+
+  <!-- 13 Bachelor of Occupational Safety & Health (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_osh" style="border:1px solid #000; padding:10px;">Bachelor of Occupational Safety & Health (Hons)</td>
+    <td data-i18n="4_years" style="border:1px solid #000; padding:10px;">4 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_osh" style="padding:8px; border-bottom:1px solid #000;">Year 1: 3,759</div>
+      <div data-i18n="year_2_osh" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,759</div>
+      <div data-i18n="year_3_osh" style="padding:8px; border-bottom:1px solid #000;">Year 3: 3,759</div>
+      <div data-i18n="year_4_osh" style="padding:8px;">Year 4: 1,258</div>
+    </td>
+  </tr>
+
+  <!-- 14 Bachelor of Biomedical Sciences (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_biomedical" style="border:1px solid #000; padding:10px;">Bachelor of Biomedical Sciences (Hons)</td>
+    <td data-i18n="4_years" style="border:1px solid #000; padding:10px;">4 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_biomedical" style="padding:8px; border-bottom:1px solid #000;">Year 1: 3,759</div>
+      <div data-i18n="year_2_biomedical" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,759</div>
+      <div data-i18n="year_3_biomedical" style="padding:8px; border-bottom:1px solid #000;">Year 3: 3,759</div>
+      <div data-i18n="year_4_biomedical" style="padding:8px;">Year 4: 1,258</div>
+    </td>
+  </tr>
+
+  <!-- 15 Bachelor of Accounting (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_accounting" style="border:1px solid #000; padding:10px;">Bachelor of Accounting (Hons)</td>
+    <td data-i18n="3_6_years" style="border:1px solid #000; padding:10px;">3.6 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_accounting" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,933</div>
+      <div data-i18n="year_2_accounting" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,746</div>
+      <div data-i18n="year_3_accounting" style="padding:8px; border-bottom:1px solid #000;">Year 3: 2,746</div>
+      <div data-i18n="year_4_accounting" style="padding:8px;">Year 4: 1,280</div>
+    </td>
+  </tr>
+
+  <!-- 16 Bachelor of Environmental Health (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_env_health" style="border:1px solid #000; padding:10px;">Bachelor of Environmental Health (Hons)</td>
+    <td data-i18n="4_years" style="border:1px solid #000; padding:10px;">4 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_env_health" style="padding:8px; border-bottom:1px solid #000;">Year 1: 3,222</div>
+      <div data-i18n="year_2_env_health" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,222</div>
+      <div data-i18n="year_3_env_health" style="padding:8px; border-bottom:1px solid #000;">Year 3: 3,222</div>
+      <div data-i18n="year_4_env_health" style="padding:8px;">Year 4: 1,078</div>
+    </td>
+  </tr>
+
+
+    <!-- 17 Bachelor of Civil Engineering (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_civil_eng" style="border:1px solid #000; padding:10px;">Bachelor of Civil Engineering (Hons)</td>
+    <td data-i18n="4_years" style="border:1px solid #000; padding:10px;">4 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_civil_eng" style="padding:8px; border-bottom:1px solid #000;">Year 1: 3,066</div>
+      <div data-i18n="year_2_civil_eng" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,866</div>
+      <div data-i18n="year_3_civil_eng" style="padding:8px; border-bottom:1px solid #000;">Year 3: 3,866</div>
+      <div data-i18n="year_4_civil_eng" style="padding:8px;">Year 4: 1,040</div>
+    </td>
+  </tr>
+
+  <!-- 18 Bachelor of Mechanical Engineering (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_mechanical_eng" style="border:1px solid #000; padding:10px;">Bachelor of Mechanical Engineering (Hons)</td>
+    <td data-i18n="4_years" style="border:1px solid #000; padding:10px;">4 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_mechanical_eng" style="padding:8px; border-bottom:1px solid #000;">Year 1: 3,066</div>
+      <div data-i18n="year_2_mechanical_eng" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,866</div>
+      <div data-i18n="year_3_mechanical_eng" style="padding:8px; border-bottom:1px solid #000;">Year 3: 3,866</div>
+      <div data-i18n="year_4_mechanical_eng" style="padding:8px;">Year 4: 440</div>
+    </td>
+  </tr>
+
+  <!-- 19 Bachelor of Science (Hons) Architectural Design -->
+  <tr>
+    <td data-i18n="bachelor_arch_design" style="border:1px solid #000; padding:10px;">Bachelor of Science (Hons) Architectural Design</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_arch_design" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,852</div>
+      <div data-i18n="year_2_arch_design" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,630</div>
+      <div data-i18n="year_3_arch_design" style="padding:8px;">Year 3: 3,083</div>
+    </td>
+  </tr>
+
+  <!-- 20 Bachelor of Interior Design (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_interior_design" style="border:1px solid #000; padding:10px;">Bachelor of Interior Design (Hons)</td>
+    <td data-i18n="3_5_years" style="border:1px solid #000; padding:10px;">3.5 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_interior_design" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,852</div>
+      <div data-i18n="year_2_interior_design" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,630</div>
+      <div data-i18n="year_3_interior_design" style="padding:8px;">Year 3: 2,927</div>
+    </td>
+  </tr>
+
+  <!-- 21 Bachelor of Multimedia (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_multimedia" style="border:1px solid #000; padding:10px;">Bachelor of Multimedia (Hons)</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_multimedia" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,933</div>
+      <div data-i18n="year_2_multimedia" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,733</div>
+      <div data-i18n="year_3_multimedia" style="padding:8px;">Year 3: 2,240</div>
+    </td>
+  </tr>
+
+  <!-- 22 Bachelor of Education (Early Childhood Education) (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_education_early_child" style="border:1px solid #000; padding:10px;">Bachelor of Education (Early Childhood Education) (Hons)</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_education_early_child" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,445</div>
+      <div data-i18n="year_2_education_early_child" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,822</div>
+      <div data-i18n="year_3_education_early_child" style="padding:8px;">Year 3: 1,665</div>
+    </td>
+  </tr>
+
+  <!-- 23 Bachelor of Communication (Hons) Journalism -->
+  <tr>
+    <td data-i18n="bachelor_journalism" style="border:1px solid #000; padding:10px;">Bachelor of Communication (Hons) Journalism</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_journalism" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,933</div>
+      <div data-i18n="year_2_journalism" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,386</div>
+      <div data-i18n="year_3_journalism" style="padding:8px;">Year 3: 2,920</div>
+    </td>
+  </tr>
+
+  <!-- 24 Bachelor of Engineering Management (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_eng_mgmt" style="border:1px solid #000; padding:10px;">Bachelor of Engineering Management (Hons)</td>
+    <td data-i18n="3_years" style="border:1px solid #000; padding:10px;">3 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_eng_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,852</div>
+      <div data-i18n="year_2_eng_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 2: 3,293</div>
+      <div data-i18n="year_3_eng_mgmt" style="padding:8px;">Year 3: 2,502</div>
+    </td>
+  </tr>
+
+  <!-- 25 Bachelor of Nursing (Hons) -->
+  <tr>
+    <td data-i18n="bachelor_nursing" style="border:1px solid #000; padding:10px;">Bachelor of Nursing (Hons)</td>
+    <td data-i18n="4_years" style="border:1px solid #000; padding:10px;">4 Years</td>
+    <td style="border:1px solid #000; padding:0;">
+      <div data-i18n="year_1_nursing" style="padding:8px; border-bottom:1px solid #000;">Year 1: 3,022</div>
+      <div data-i18n="year_2_nursing" style="padding:8px; border-bottom:1px solid #000;">Year 2: 2,400</div>
+      <div data-i18n="year_3_nursing" style="padding:8px; border-bottom:1px solid #000;">Year 3: 2,400</div>
+      <div data-i18n="year_4_nursing" style="padding:8px;">Year 4: 1,644</div>
+    </td>
+  </tr>
+
+</table>
+</div>
+
+<!-- MASTER -->
+
+<div id="masterTable" class="hidden">
+<table style="width:100%; border-collapse:collapse; margin-top:15px; font-size:14px;">
+
+  <!-- HEADER -->
+<tr style="background:#c40000; color:#ffffff;">
+  <th style="border:1px solid #000; padding:12px;" data-i18n="program">Program</th>
+  <th style="border:1px solid #000; padding:12px;" data-i18n="duration">Duration</th>
+  <th style="border:1px solid #000; padding:12px;" data-i18n="tuition_fee">Tuition Fee (USD)</th>
+</tr>
+
+  <!-- 1 Master of Business Administration (MBA) -->
+<tr>
+  <td data-i18n="master_mba" style="border:1px solid #000; padding:10px;">Master of Business Administration (MBA)</td>
+  <td data-i18n="master_mba_duration" style="border:1px solid #000; padding:10px;">1 Year</td>
+  <td style="border:1px solid #000; padding:0;">
+    <div data-i18n="year_1_master_mba" style="padding:8px;">Year 1: 4,248</div>
+  </td>
+</tr>
+
+  <!-- 2 Master of Science in Business Administration (By Research) -->
+<tr>
+  <td data-i18n="master_msc_ba_research" style="border:1px solid #000; padding:10px;">Master of Science in Business Administration (By Research)</td>
+  <td data-i18n="master_msc_ba_research_duration" style="border:1px solid #000; padding:10px;">2 Years</td>
+  <td style="border:1px solid #000; padding:0;">
+    <div data-i18n="year_1_master_msc_ba_research" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,556</div>
+    <div data-i18n="year_2_master_msc_ba_research" style="padding:8px;">Year 2: 1,164</div>
+  </td>
+</tr>
+
+<!-- 3 Master of Science in Business Administration – ODL -->
+<tr>
+  <td data-i18n="master_msc_ba_odl" style="border:1px solid #000; padding:10px;">Master of Science in Business Administration – ODL</td>
+  <td data-i18n="master_msc_ba_odl_duration" style="border:1px solid #000; padding:10px;">2 Years</td>
+  <td style="border:1px solid #000; padding:0;">
+    <div data-i18n="year_1_master_msc_ba_odl" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,556</div>
+    <div data-i18n="year_2_master_msc_ba_odl" style="padding:8px;">Year 2: 1,164</div>
+  </td>
+</tr>
+
+<!-- 4 Master of Information Technology (MIT) -->
+<tr>
+  <td data-i18n="master_mit" style="border:1px solid #000; padding:10px;">Master of Information Technology (MIT)</td>
+  <td data-i18n="master_mit_duration" style="border:1px solid #000; padding:10px;">1 Year</td>
+  <td style="border:1px solid #000; padding:0;">
+    <div data-i18n="year_1_master_mit" style="padding:8px;">Year 1: 3,720</div>
+  </td>
+</tr>
+
+<!-- 5 Master of Accounting (MACC) -->
+<tr>
+  <td data-i18n="master_macc" style="border:1px solid #000; padding:10px;">Master of Accounting (MACC)</td>
+  <td data-i18n="master_macc_duration" style="border:1px solid #000; padding:10px;">1 Year</td>
+  <td style="border:1px solid #000; padding:0;">
+    <div data-i18n="year_1_master_macc" style="padding:8px;">Year 1: 4,248</div>
+  </td>
+</tr>
+
+<!-- 6 Master of Education (MED) -->
+<tr>
+  <td data-i18n="master_med" style="border:1px solid #000; padding:10px;">Master of Education (MED)</td>
+  <td data-i18n="master_med_duration" style="border:1px solid #000; padding:10px;">1 Year</td>
+  <td style="border:1px solid #000; padding:0;">
+    <div data-i18n="year_1_master_med" style="padding:8px;">Year 1: 3,720</div>
+  </td>
+</tr>
+
+<!-- 7 Master of Mechanical Engineering (MME) -->
+<tr>
+  <td data-i18n="master_mme" style="border:1px solid #000; padding:10px;">Master of Mechanical Engineering (MME)</td>
+  <td data-i18n="master_mme_duration" style="border:1px solid #000; padding:10px;">1 Year</td>
+  <td style="border:1px solid #000; padding:0;">
+    <div data-i18n="year_1_master_mme" style="padding:8px;">Year 1: 3,720</div>
+  </td>
+</tr>
+
+<!-- 8 Master of Architecture (M.ARC) -->
+<tr>
+  <td data-i18n="master_marc" style="border:1px solid #000; padding:10px;">Master of Architecture (M.ARC)</td>
+  <td data-i18n="master_marc_duration" style="border:1px solid #000; padding:10px;">2 Years</td>
+  <td style="border:1px solid #000; padding:0;">
+    <div data-i18n="year_1_master_marc" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,556</div>
+    <div data-i18n="year_2_master_marc" style="padding:8px;">Year 2: 1,164</div>
+  </td>
+</tr>
+
+<!-- 9 Master of Architecture Project Management -->
+<tr>
+  <td data-i18n="master_arch_project_mgmt" style="border:1px solid #000; padding:10px;">Master of Architecture Project Management</td>
+  <td data-i18n="master_arch_project_mgmt_duration" style="border:1px solid #000; padding:10px;">2 Years</td>
+  <td style="border:1px solid #000; padding:0;">
+    <div data-i18n="year_1_master_arch_project_mgmt" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,556</div>
+    <div data-i18n="year_2_master_arch_project_mgmt" style="padding:8px;">Year 2: 1,164</div>
+  </td>
+</tr>
+
+<!-- 10 Master of Sport Studies (By Research) -->
+<tr>
+  <td data-i18n="master_sport_studies_research" style="border:1px solid #000; padding:10px;">Master of Sport Studies (By Research)</td>
+  <td data-i18n="master_sport_studies_research_duration" style="border:1px solid #000; padding:10px;">2 Years</td>
+  <td style="border:1px solid #000; padding:0;">
+    <div data-i18n="year_1_master_sport_studies_research" style="padding:8px; border-bottom:1px solid #000;">Year 1: 2,556</div>
+    <div data-i18n="year_2_master_sport_studies_research" style="padding:8px;">Year 2: 1,164</div>
+  </td>
+</tr>
+
+<!-- 11 Master of Creative Industries and Communication -->
+<tr>
+  <td data-i18n="master_creative_industries_comm" style="border:1px solid #000; padding:10px;">Master of Creative Industries and Communication</td>
+  <td data-i18n="master_creative_industries_comm_duration" style="border:1px solid #000; padding:10px;">1 Year</td>
+  <td style="border:1px solid #000; padding:0;">
+    <div data-i18n="year_1_master_creative_industries_comm" style="padding:8px;">Year 1: 3,720</div>
+  </td>
+</tr>
+
+</table>
+</div>
+
+    <br>
+
+    <!-- DOCTORATE -->
+
+<div id="doctorateTable" class="hidden">
+<table style="width:100%; border-collapse:collapse; margin-top:15px; font-size:14px;">
+
+  <!-- HEADER -->
+<tr style="background:#c40000; color:#ffffff;">
+  <th style="border:1px solid #000; padding:12px;" data-i18n="program">Program</th>
+  <th style="border:1px solid #000; padding:12px;" data-i18n="duration">Duration</th>
+  <th style="border:1px solid #000; padding:12px;" data-i18n="tuition_fee">Tuition Fee (USD)</th>
+</tr>
+
+  <!-- 1 PhDBA -->
+  <tr>
+    <td data-i18n="doctor_phdba" rowspan="3" style="border:1px solid #000; padding:12px;">Doctor of Philosophy in Business Administration (PhDBA)</td>
+    <td data-i18n="3_years" rowspan="3" style="border:1px solid #000; padding:12px;">3 Years</td>
+    <td data-i18n="doctor_phdba_year_1" style="border:1px solid #000; padding:12px;">Year 1: 2,889</td>
+  </tr>
+  <tr><td data-i18n="doctor_phdba_year_2" style="border:1px solid #000; padding:12px;">Year 2: 3,156</td></tr>
+  <tr><td data-i18n="doctor_phdba_year_3" style="border:1px solid #000; padding:12px;">Year 3: 1,914</td></tr>
+
+  <!-- 2 DBA -->
+  <tr>
+    <td data-i18n="doctor_dba" rowspan="3" style="border:1px solid #000; padding:12px;">Doctor of Business Administration (DBA)</td>
+    <td data-i18n="3_years" rowspan="3" style="border:1px solid #000; padding:12px;">3 Years</td>
+    <td data-i18n="doctor_dba_year_1" style="border:1px solid #000; padding:12px;">Year 1: 2,889</td>
+  </tr>
+  <tr><td data-i18n="doctor_dba_year_2" style="border:1px solid #000; padding:12px;">Year 2: 3,156</td></tr>
+  <tr><td data-i18n="doctor_dba_year_3" style="border:1px solid #000; padding:12px;">Year 3: 3,048</td></tr>
+
+  <!-- 3 PhD Design -->
+  <tr>
+    <td data-i18n="doctor_phd_design" rowspan="3" style="border:1px solid #000; padding:12px;">Doctor of Philosophy in Design (PhD Design)</td>
+    <td data-i18n="3_years" rowspan="3" style="border:1px solid #000; padding:12px;">3 Years</td>
+    <td data-i18n="doctor_phd_design_year_1" style="border:1px solid #000; padding:12px;">Year 1: 2,889</td>
+  </tr>
+  <tr><td data-i18n="doctor_phd_design_year_2" style="border:1px solid #000; padding:12px;">Year 2: 3,156</td></tr>
+  <tr><td data-i18n="doctor_phd_design_year_3" style="border:1px solid #000; padding:12px;">Year 3: 1,914</td></tr>
+
+  <!-- 4 PhD Education -->
+  <tr>
+    <td data-i18n="doctor_phd_edu" rowspan="3" style="border:1px solid #000; padding:12px;">Doctor of Philosophy in Education (PhD Edu)</td>
+    <td data-i18n="3_years" rowspan="3" style="border:1px solid #000; padding:12px;">3 Years</td>
+    <td data-i18n="doctor_phd_edu_year_1" style="border:1px solid #000; padding:12px;">Year 1: 2,889</td>
+  </tr>
+  <tr><td data-i18n="doctor_phd_edu_year_2" style="border:1px solid #000; padding:12px;">Year 2: 3,156</td></tr>
+  <tr><td data-i18n="doctor_phd_edu_year_3" style="border:1px solid #000; padding:12px;">Year 3: 1,914</td></tr>
+
+  <!-- 5 PhD IT -->
+  <tr>
+    <td data-i18n="doctor_phd_it" rowspan="3" style="border:1px solid #000; padding:12px;">Doctor of Philosophy in Information Technology (PhD IT)</td>
+    <td data-i18n="3_years" rowspan="3" style="border:1px solid #000; padding:12px;">3 Years</td>
+    <td data-i18n="doctor_phd_it_year_1" style="border:1px solid #000; padding:12px;">Year 1: 2,888</td>
+  </tr>
+  <tr><td data-i18n="doctor_phd_it_year_2" style="border:1px solid #000; padding:12px;">Year 2: 3,155</td></tr>
+  <tr><td data-i18n="doctor_phd_it_year_3" style="border:1px solid #000; padding:12px;">Year 3: 2,800</td></tr>
+
+  <!-- 6 Doctor of Education -->
+  <tr>
+    <td data-i18n="doctor_edu" rowspan="3" style="border:1px solid #000; padding:12px;">Doctor of Education</td>
+    <td data-i18n="3_years" rowspan="3" style="border:1px solid #000; padding:12px;">3 Years</td>
+    <td data-i18n="doctor_edu_year_1" style="border:1px solid #000; padding:12px;">Year 1: 2,889</td>
+  </tr>
+  <tr><td data-i18n="doctor_edu_year_2" style="border:1px solid #000; padding:12px;">Year 2: 3,156</td></tr>
+  <tr><td data-i18n="doctor_edu_year_3" style="border:1px solid #000; padding:12px;">Year 3: 1,914</td></tr>
+
+  <!-- 7 PhD Performing Arts -->
+  <tr>
+    <td data-i18n="doctor_phd_performing" rowspan="3" style="border:1px solid #000; padding:12px;">Doctor of Philosophy in Performing Arts</td>
+    <td data-i18n="3_years" rowspan="3" style="border:1px solid #000; padding:12px;">3 Years</td>
+    <td data-i18n="doctor_phd_performing_year_1" style="border:1px solid #000; padding:12px;">Year 1: 2,888</td>
+  </tr>
+  <tr><td data-i18n="doctor_phd_performing_year_2" style="border:1px solid #000; padding:12px;">Year 2: 3,155</td></tr>
+  <tr><td data-i18n="doctor_phd_performing_year_3" style="border:1px solid #000; padding:12px;">Year 3: 2,453</td></tr>
+
+  <!-- 8 PhD Sport Studies -->
+  <tr>
+    <td data-i18n="doctor_phd_sport" rowspan="3" style="border:1px solid #000; padding:12px;">Doctor of Philosophy in Sport Studies</td>
+    <td data-i18n="3_years" rowspan="3" style="border:1px solid #000; padding:12px;">3 Years</td>
+    <td data-i18n="doctor_phd_sport_year_1" style="border:1px solid #000; padding:12px;">Year 1: 2,888</td>
+  </tr>
+  <tr><td data-i18n="doctor_phd_sport_year_2" style="border:1px solid #000; padding:12px;">Year 2: 3,155</td></tr>
+  <tr><td data-i18n="doctor_phd_sport_year_3" style="border:1px solid #000; padding:12px;">Year 3: 2,453</td></tr>
+
+  <!-- 9 PhD Built Environment -->
+  <tr>
+    <td data-i18n="doctor_phd_built" rowspan="3" style="border:1px solid #000; padding:12px;">Doctor of Philosophy in Built Environment</td>
+    <td data-i18n="3_years" rowspan="3" style="border:1px solid #000; padding:12px;">3 Years</td>
+    <td data-i18n="doctor_phd_built_year_1" style="border:1px solid #000; padding:12px;">Year 1: 2,888</td>
+  </tr>
+  <tr><td data-i18n="doctor_phd_built_year_2" style="border:1px solid #000; padding:12px;">Year 2: 3,155</td></tr>
+  <tr><td data-i18n="doctor_phd_built_year_3" style="border:1px solid #000; padding:12px;">Year 3: 2,800</td></tr>
+
+</table>
+</div>
+
+  <br>
+</section>
+
+</div>
+
+
+<!-- PAGE 3 – SELECT STUDENT TYPE -->
+<section id="page3" class="hidden">
+  <h2 data-i18n="p3_title">Select Student Type</h2>
+  <div class="student-type-row">
+    <div class="box" onclick="selectStudent('International')" data-i18n="student_international">
+      International Student
+    </div>
+    <div class="box" onclick="selectStudent('Local')" data-i18n="student_local">
+      Local (Malaysian) Student
+    </div>
+  </div>
+  <button type="button" onclick="showPage('page1')" data-i18n="back">⬅ Back</button>
+</section>
+
+<!-- PAGE 4 – PERSONAL INFORMATION FORM -->
+<section id="page4" class="hidden">
+  <h2 id="studentTitle4" data-i18n="p4_title"></h2>
+  <p data-i18n="p4_text">Please fill in your personal information below:</p>
+
+  <form id="personalForm">
+    <input type="text" name="name" placeholder="Full Name" data-i18n-placeholder="full_name" required>
+    <input type="email" name="email" placeholder="Email" data-i18n-placeholder="email" required>
+    <input type="tel" name="phone" placeholder="Phone / WhatsApp" data-i18n-placeholder="phone" required>
+    <input type="file" id="image" accept="image/*"><br><br>
+    <button type="submit" data-i18n="submit">Submit</button>
+  </form>
+
+  <button type="button" onclick="showPage('page3')" data-i18n="back">⬅ Back</button>
+</section>
+
+<!-- PAGE 5 – DISPLAY QR -->
+<section id="page5" class="hidden">
+  <h2 data-i18n="p5_title">Scan the official City University QR</h2>
+  <div class="qr">
+    <img id="qrInternational" class="hidden" src="international-qr.png" alt="International QR">
+    <img id="qrLocal" class="hidden" src="malaysian-qr.png" alt="Local QR">
+    <p data-i18n="p5_text">Registration is handled directly by City University staff.</p>
+  </div>
+  <button type="button" onclick="showPage('thankYouPage')" data-i18n="done">Done</button>
+  <button type="button" onclick="showPage('page4')" data-i18n="back">⬅ Back</button>
+</section>
+
+<!-- THANK YOU PAGE -->
+<section id="thankYouPage" class="hidden">
+  <h2 data-i18n="thank_you_title">Thank You! 🤝</h2>
+  <p data-i18n="thank_you_text">Your submission is received.</p>
+  <button type="button" onclick="showPage('page1')" data-i18n="back_to_start">
+    Back to Start
+  </button>
+</section>
+
+<!-- IMAGE OVERLAY -->
+<div class="image-overlay" id="imageOverlay" onclick="closeImage()">
+  <span class="close-btn">✕</span>
+  <img id="overlayImage">
+</div>
+
+  <script>
+/* TRANSLATION */
+const translations = {
+  en: {
+
+  // PAGE 1
+p1_title: "Study Smarter in Malaysia",
+p1_text: "City University Malaysia offers industry-focused programmes with flexible pathways for local and international students.",
+about_btn: "About CityU",
+register_btn: "Register Now",
+
+  // PAGE 2
+about_title: "About City University",
+about_text: "City University Malaysia is a leading private university offering industry-focused programmes for local and international students.",
+back: "Back",
+gallery: "Gallery",
+    programs: "Programs",
+
+    program: "Program",
+    duration: "Duration",
+    tuition_fee: "Tuition Fee (USD)",
+
+    year: "Year",
+    years: "Years",
+
+    year_1: "Year 1",
+    year_2: "Year 2",
+    year_3: "Year 3",
+
+    // FOUNDATION PROGRAMS
+    foundation_business: "Foundation in Business",
+    foundation_arts_communication: "Foundation in Arts (Communication)",
+    foundation_arts_english: "Foundation in Arts (English)",
+    foundation_arts_graphic: "Foundation in Arts (Graphic Design & Multimedia)",
+    foundation_arts_built_env: "Foundation in Arts (Built Environment)",
+    foundation_arts_interior: "Foundation in Arts (Interior Design)",
+    foundation_arts_fashion: "Foundation in Arts (Fashion Design)",
+    foundation_science: "Foundation in Science",
+    foundation_it: "Foundation in Information Technology",
+
+    // DIPLOMA PROGRAMS
+    diploma_accounting: "Diploma in Accounting",
+"2_4_years": "2.4 Years",
+year_1_accounting: "Year 1: 2,400",
+year_2_accounting: "Year 2: 2,126",
+year_3_accounting: "Year 3: 1,254",
+    
+
+    diploma_management: "Diploma in Management",
+    "2_5_years": "2.5 Years",
+    year_1_management: "Year 1: 2,400",
+    year_2_management: "Year 2: 2,126",
+    year_3_management: "Year 3: 1,194",
+
+    diploma_arch_tech: "Diploma in Architectural Technology",
+    year_1_arch_tech: "Year 1: 2,400",
+    year_2_arch_tech: "Year 2: 2,126",
+    year_3_arch_tech: "Year 3: 1,374",
+
+    diploma_business_mgmt: "Diploma in Business Management",
+    year_1_business_mgmt: "Year 1: 2,400",
+    year_2_business_mgmt: "Year 2: 2,126",
+    year_3_business_mgmt: "Year 3: 1,194",
+
+    diploma_civil_eng: "Diploma in Civil Engineering",
+    year_1_civil_eng: "Year 1: 2,400",
+    year_2_civil_eng: "Year 2: 2,126",
+    year_3_civil_eng: "Year 3: 1,214",
+
+    diploma_culinary_arts: "Diploma in Culinary Arts",
+    year_1_culinary_arts: "Year 1: 2,400",
+    year_2_culinary_arts: "Year 2: 2,126",
+    year_3_culinary_arts: "Year 3: 1,794",
+
+    diploma_early_child_edu: "Diploma in Early Childhood Education",
+    year_1_early_child_edu: "Year 1: 2,488",
+    year_2_early_child_edu: "Year 2: 2,204",
+    year_3_early_child_edu: "Year 3: 1,964",
+
+    diploma_early_child_edu_odl: "Diploma in Early Childhood Education – ODL",
+    year_1_early_child_edu_odl: "Year 1: 1,577",
+    year_2_early_child_edu_odl: "Year 2: 1,577",
+    year_3_early_child_edu_odl: "Year 3: 1,666",
+
+    diploma_fashion_design: "Diploma in Fashion Design",
+    year_1_fashion_design: "Year 1: 2,560",
+    year_2_fashion_design: "Year 2: 2,204",
+    year_3_fashion_design: "Year 3: 1,218",
+
+    diploma_graphic_design: "Diploma in Graphic Design",
+    year_1_graphic_design: "Year 1: 2,560",
+    year_2_graphic_design: "Year 2: 2,266",
+    year_3_graphic_design: "Year 3: 1,626",
+
+    diploma_hotel_mgmt: "Diploma in Hotel Management",
+    year_1_hotel_mgmt: "Year 1: 2,560",
+    year_2_hotel_mgmt: "Year 2: 2,226",
+    year_3_hotel_mgmt: "Year 3: 1,626",
+
+    diploma_hr_mgmt: "Diploma in Human Resource Management",
+    year_1_hr_mgmt: "Year 1: 2,400",
+    year_2_hr_mgmt: "Year 2: 2,126",
+    year_3_hr_mgmt: "Year 3: 1,194",
+
+    diploma_it: "Diploma in Information Technology",
+    year_1_it: "Year 1: 2,400",
+    year_2_it: "Year 2: 2,126",
+    year_3_it: "Year 3: 1,254",
+
+    diploma_interior_design: "Diploma in Interior Design",
+    year_1_interior_design: "Year 1: 2,560",
+    year_2_interior_design: "Year 2: 2,266",
+    year_3_interior_design: "Year 3: 1,626",
+
+    diploma_islamic_banking: "Diploma in Islamic Banking",
+    year_1_islamic_banking: "Year 1: 2,488",
+    year_2_islamic_banking: "Year 2: 2,204",
+    year_3_islamic_banking: "Year 3: 1,964",
+
+    diploma_mass_comm: "Diploma in Mass Communication",
+    year_1_mass_comm: "Year 1: 2,488",
+    year_2_mass_comm: "Year 2: 2,204",
+    year_3_mass_comm: "Year 3: 1,218",
+
+    diploma_mechanical_eng: "Diploma in Mechanical Engineering",
+    year_1_mechanical_eng: "Year 1: 2,439",
+    year_2_mechanical_eng: "Year 2: 2,160",
+    year_3_mechanical_eng: "Year 3: 1,480",
+
+    diploma_med_lab_tech: "Diploma in Medical Laboratory Technology",
+    year_1_med_lab_tech: "Year 1: 11,579",
+    year_2_med_lab_tech: "Year 2: 3,244",
+    year_3_med_lab_tech: "Year 3: 3,011",
+
+    diploma_nursing: "Diploma in Nursing",
+    year_1_nursing: "Year 1: 3,022",
+    year_2_nursing: "Year 2: 3,784",
+    year_3_nursing: "Year 3: 3,450",
+
+    diploma_osh: "Diploma in Occupational Safety & Health",
+    year_1_osh: "Year 1: 2,947",
+    year_2_osh: "Year 2: 3,708",
+    year_3_osh: "Year 3: 3,441",
+
+    diploma_office_mgmt: "Diploma in Office Management",
+    year_1_office_mgmt: "Year 1: 2,400",
+    year_2_office_mgmt: "Year 2: 2,126",
+    year_3_office_mgmt: "Year 3: 1,214",
+
+    diploma_env_health: "Diploma in Environmental Health",
+    year_1_env_health: "Year 1: 2,947",
+    year_2_env_health: "Year 2: 3,708",
+    year_3_env_health: "Year 3: 3,441",
+
+    diploma_corp_comm: "Diploma in Corporate Communication",
+    year_1_corp_comm: "Year 1: 2,488",
+    year_2_corp_comm: "Year 2: 2,204",
+    year_3_corp_comm: "Year 3: 1,218",
+    
+    // BACHELOR PROGRAMS
+bachelor_graphic_design: "Bachelor of Graphic Design (Hons)",
+"3_years": "3 Years",
+year_1_graphic_design: "Year 1: 2,933",
+year_2_graphic_design: "Year 2: 3,733",
+year_3_graphic_design: "Year 3: 3,253",
+
+bachelor_applied_psychology: "Bachelor of Applied Psychology (Hons)",
+"3_years": "3 Years",
+year_1_applied_psychology: "Year 1: 2,933",
+year_2_applied_psychology: "Year 2: 3,733",
+year_3_applied_psychology: "Year 3: 3,253",
+
+bachelor_business_admin: "Bachelor of Business Administration (Hons)",
+"3_years": "3 Years",
+year_1_business_admin: "Year 1: 2,933",
+year_2_business_admin: "Year 2: 3,386",
+year_3_business_admin: "Year 3: 2,026",
+
+bachelor_business_admin_odl: "Bachelor of Business Administration (Hons) ODL",
+"3_years": "3 Years",
+year_1_business_admin_odl: "Year 1: 1,889",
+year_2_business_admin_odl: "Year 2: 1,889",
+year_3_business_admin_odl: "Year 3: 1,889",
+
+bachelor_corp_comm: "Bachelor of Communication (Hons) Corporate Communication",
+"3_years": "3 Years",
+year_1_corp_comm: "Year 1: 2,794",
+year_2_corp_comm: "Year 2: 3,226",
+year_3_corp_comm: "Year 3: 2,832",
+
+bachelor_mass_comm: "Bachelor of Communication (Hons) Mass Communication",
+"3_years": "3 Years",
+year_1_mass_comm: "Year 1: 2,794",
+year_2_mass_comm: "Year 2: 3,226",
+year_3_mass_comm: "Year 3: 3,223",
+
+bachelor_cs_software_eng: "Bachelor of Computer Science (Hons) Software Engineering",
+"3_years": "3 Years",
+year_1_cs_software_eng: "Year 1: 2,933",
+year_2_cs_software_eng: "Year 2: 3,386",
+year_3_cs_software_eng: "Year 3: 3,213",
+
+bachelor_education_tesl: "Bachelor of Education (Hons) TESL",
+"3_years": "3 Years",
+year_1_education_tesl: "Year 1: 2,852",
+year_2_education_tesl: "Year 2: 3,293",
+year_3_education_tesl: "Year 3: 2,845",
+
+bachelor_it: "Bachelor of Information Technology (Hons)",
+"3_years": "3 Years",
+year_1_it: "Year 1: 2,933",
+year_2_it: "Year 2: 3,386",
+year_3_it: "Year 3: 3,213",
+
+bachelor_accounting_finance: "Bachelor of Science (Hons) Accounting & Finance",
+"3_years": "3 Years",
+year_1_accounting_finance: "Year 1: 3,055",
+year_2_accounting_finance: "Year 2: 3,083",
+year_3_accounting_finance: "Year 3: 1,494",
+
+bachelor_fashion_design: "Bachelor of Fashion Design (Hons) – Dual Award (France)",
+"3_years": "3 Years",
+year_1_fashion_design: "Year 1: 3,422",
+year_2_fashion_design: "Year 2: 4,355",
+year_3_fashion_design: "Year 3: 4,355",
+
+bachelor_hospitality_mgmt: "Bachelor of Hospitality Management (Hons) – Vatel Dual Award",
+"3_years": "3 Years",
+year_1_hospitality_mgmt: "Year 1: 3,055",
+year_2_hospitality_mgmt: "Year 2: 3,500",
+year_3_hospitality_mgmt: "Year 3: 3,114",
+
+bachelor_osh: "Bachelor of Occupational Safety & Health (Hons)",
+"4_years": "4 Years",
+year_1_osh: "Year 1: 3,759",
+year_2_osh: "Year 2: 3,759",
+year_3_osh: "Year 3: 3,759",
+year_4_osh: "Year 4: 1,258",
+
+bachelor_biomedical_sciences: "Bachelor of Biomedical Sciences (Hons)",
+"4_years": "4 Years",
+year_1_biomedical_sciences: "Year 1: 3,759",
+year_2_biomedical_sciences: "Year 2: 3,759",
+year_3_biomedical_sciences: "Year 3: 3,759",
+year_4_biomedical_sciences: "Year 4: 1,258",
+
+bachelor_accounting: "Bachelor of Accounting (Hons)",
+"3_6_years": "3.6 Years",
+year_1_accounting: "Year 1: 2,933",
+year_2_accounting: "Year 2: 2,746",
+year_3_accounting: "Year 3: 2,746",
+year_4_accounting: "Year 4: 1,280",
+
+bachelor_env_health: "Bachelor of Environmental Health (Hons)",
+"4_years": "4 Years",
+year_1_env_health: "Year 1: 3,222",
+year_2_env_health: "Year 2: 3,222",
+year_3_env_health: "Year 3: 3,222",
+year_4_env_health: "Year 4: 1,078",
+
+bachelor_civil_eng: "Bachelor of Civil Engineering (Hons)",
+"4_years": "4 Years",
+year_1_civil_eng: "Year 1: 3,066",
+year_2_civil_eng: "Year 2: 3,866",
+year_3_civil_eng: "Year 3: 3,866",
+year_4_civil_eng: "Year 4: 1,040",
+
+bachelor_mechanical_eng: "Bachelor of Mechanical Engineering (Hons)",
+"4_years": "4 Years",
+year_1_mechanical_eng: "Year 1: 3,066",
+year_2_mechanical_eng: "Year 2: 3,866",
+year_3_mechanical_eng: "Year 3: 3,866",
+year_4_mechanical_eng: "Year 4: 440",
+
+bachelor_arch_design: "Bachelor of Science (Hons) Architectural Design",
+"3_years": "3 Years",
+year_1_arch_design: "Year 1: 2,852",
+year_2_arch_design: "Year 2: 3,630",
+year_3_arch_design: "Year 3: 3,083",
+
+bachelor_interior_design: "Bachelor of Interior Design (Hons)",
+"3_5_years": "3.5 Years",
+year_1_interior_design: "Year 1: 2,852",
+year_2_interior_design: "Year 2: 3,630",
+year_3_interior_design: "Year 3: 2,927",
+
+bachelor_multimedia: "Bachelor of Multimedia (Hons)",
+"3_years": "3 Years",
+year_1_multimedia: "Year 1: 2,933",
+year_2_multimedia: "Year 2: 3,733",
+year_3_multimedia: "Year 3: 2,240",
+
+bachelor_education_early_child: "Bachelor of Education (Early Childhood Education) (Hons)",
+"3_years": "3 Years",
+year_1_education_early_child: "Year 1: 2,445",
+year_2_education_early_child: "Year 2: 2,822",
+year_3_education_early_child: "Year 3: 1,665",
+
+bachelor_journalism: "Bachelor of Communication (Hons) Journalism",
+"3_years": "3 Years",
+year_1_journalism: "Year 1: 2,933",
+year_2_journalism: "Year 2: 3,386",
+year_3_journalism: "Year 3: 2,920",
+
+bachelor_eng_mgmt: "Bachelor of Engineering Management (Hons)",
+"3_years": "3 Years",
+year_1_eng_mgmt: "Year 1: 2,852",
+year_2_eng_mgmt: "Year 2: 3,293",
+year_3_eng_mgmt: "Year 3: 2,502",
+
+bachelor_nursing: "Bachelor of Nursing (Hons)",
+"4_years": "4 Years",
+year_1_nursing: "Year 1: 3,022",
+year_2_nursing: "Year 2: 2,400",
+year_3_nursing: "Year 3: 2,400",
+year_4_nursing: "Year 4: 1,644",
+
+// MASTER PROGRAMS
+
+master_mba: "Master of Business Administration (MBA)",
+master_mba_duration: "1 Year",
+year_1_master_mba: "Year 1: 4,248",
+
+master_msc_ba_research: "Master of Science in Business Administration (By Research)",
+master_msc_ba_research_duration: "2 Years",
+year_1_master_msc_ba_research: "Year 1: 2,556",
+year_2_master_msc_ba_research: "Year 2: 1,164",
+
+master_msc_ba_odl: "Master of Science in Business Administration – ODL",
+master_msc_ba_odl_duration: "2 Years",
+year_1_master_msc_ba_odl: "Year 1: 2,556",
+year_2_master_msc_ba_odl: "Year 2: 1,164",
+
+master_mit: "Master of Information Technology (MIT)",
+master_mit_duration: "1 Year",
+year_1_master_mit: "Year 1: 3,720",
+
+master_macc: "Master of Accounting (MACC)",
+master_macc_duration: "1 Year",
+year_1_master_macc: "Year 1: 4,248",
+
+master_med: "Master of Education (MED)",
+master_med_duration: "1 Year",
+year_1_master_med: "Year 1: 3,720",
+
+master_mme: "Master of Mechanical Engineering (MME)",
+master_mme_duration: "1 Year",
+year_1_master_mme: "Year 1: 3,720",
+
+master_marc: "Master of Architecture (M.ARC)",
+master_marc_duration: "2 Years",
+year_1_master_marc: "Year 1: 2,556",
+year_2_master_marc: "Year 2: 1,164",
+
+master_arch_project_mgmt: "Master of Architecture Project Management",
+master_arch_project_mgmt_duration: "2 Years",
+year_1_master_arch_project_mgmt: "Year 1: 2,556",
+year_2_master_arch_project_mgmt: "Year 2: 1,164",
+
+master_sport_studies_research: "Master of Sport Studies (By Research)",
+master_sport_studies_research_duration: "2 Years",
+year_1_master_sport_studies_research: "Year 1: 2,556",
+year_2_master_sport_studies_research: "Year 2: 1,164",
+
+master_creative_industries_comm: "Master of Creative Industries and Communication",
+master_creative_industries_comm_duration: "1 Year",
+year_1_master_creative_industries_comm: "Year 1: 3,720",
+
+
+// DOCTOR PROGRAMS
+doctor_phdba: "Doctor of Philosophy in Business Administration (PhDBA)",
+doctor_phdba_year_1: "Year 1: 2,889",
+doctor_phdba_year_2: "Year 2: 3,156",
+doctor_phdba_year_3: "Year 3: 1,914",
+
+doctor_dba: "Doctor of Business Administration (DBA)",
+doctor_dba_year_1: "Year 1: 2,889",
+doctor_dba_year_2: "Year 2: 3,156",
+doctor_dba_year_3: "Year 3: 3,048",
+
+doctor_phd_design: "Doctor of Philosophy in Design (PhD Design)",
+doctor_phd_design_year_1: "Year 1: 2,889",
+doctor_phd_design_year_2: "Year 2: 3,156",
+doctor_phd_design_year_3: "Year 3: 1,914",
+
+doctor_phd_edu: "Doctor of Philosophy in Education (PhD Edu)",
+doctor_phd_edu_year_1: "Year 1: 2,889",
+doctor_phd_edu_year_2: "Year 2: 3,156",
+doctor_phd_edu_year_3: "Year 3: 1,914",
+
+doctor_phd_it: "Doctor of Philosophy in Information Technology (PhD IT)",
+doctor_phd_it_year_1: "Year 1: 2,888",
+doctor_phd_it_year_2: "Year 2: 3,155",
+doctor_phd_it_year_3: "Year 3: 2,800",
+
+doctor_edu: "Doctor of Education",
+doctor_edu_year_1: "Year 1: 2,889",
+doctor_edu_year_2: "Year 2: 3,156",
+doctor_edu_year_3: "Year 3: 1,914",
+
+doctor_phd_performing: "Doctor of Philosophy in Performing Arts",
+doctor_phd_performing_year_1: "Year 1: 2,888",
+doctor_phd_performing_year_2: "Year 2: 3,155",
+doctor_phd_performing_year_3: "Year 3: 2,453",
+
+doctor_phd_sport: "Doctor of Philosophy in Sport Studies",
+doctor_phd_sport_year_1: "Year 1: 2,888",
+doctor_phd_sport_year_2: "Year 2: 3,155",
+doctor_phd_sport_year_3: "Year 3: 2,453",
+
+doctor_phd_built: "Doctor of Philosophy in Built Environment",
+doctor_phd_built_year_1: "Year 1: 2,888",
+doctor_phd_built_year_2: "Year 2: 3,155",
+doctor_phd_built_year_3: "Year 3: 2,800",
+
+// PAGE 3
+student_type: "Select Student Type",
+international: "International Student",
+local: "Local (Malaysian) Student",
+back: "⬅ Back",
+
+// PAGE 4
+form_text: "Please fill in your personal information below:",
+submit: "Submit",
+
+
+// PAGE 5
+scan_qr: "Scan the official City University QR",
+qr_text: "Registration is handled directly by City University staff.",
+done: "Done",
+
+// PAGE 6
+thanks: "Thank You! 🤝",
+received: "Your submission is received.",
+start: "Back to Start",
+  },
+
+  // ARABIC TRANSLATIONS
+  ar: {
+
+    // PAGE 1
+p1_title: "ادرس بذكاء في ماليزيا",
+p1_text: "تقدم جامعة سيتي ماليزيا برامج تعليمية موجهة لسوق العمل بمسارات مرنة للطلاب المحليين والدوليين.",
+about_btn: "عن جامعة سيتي",
+register_btn: "سجّل الآن",
+
+// PAGE 2
+about_title: "عن جامعة سيتي",
+about_text: "جامعة سيتي ماليزيا هي جامعة خاصة رائدة تقدم برامج تعليمية موجهة لسوق العمل للطلاب المحليين والدوليين.",
+back: "رجوع",
+gallery: "المعرض",
+    programs: "البرامج",
+
+    program: "البرنامج",
+    duration: "المدة",
+    tuition_fee: "الرسوم الدراسية (دولار أمريكي)",
+
+    year: "السنة",
+    years: "سنوات",
+
+    year_1: "السنة الأولى",
+    year_2: "السنة الثانية",
+    year_3: "السنة الثالثة",
+
+    // FOUNDATION PROGRAMS
+    foundation_business: "التمهيدي في الأعمال",
+    foundation_arts_communication: "التمهيدي في الفنون (الاتصال)",
+    foundation_arts_english: "التمهيدي في الفنون (اللغة الإنجليزية)",
+    foundation_arts_graphic: "التمهيدي في الفنون (التصميم الجرافيكي والوسائط المتعددة)",
+    foundation_arts_built_env: "التمهيدي في الفنون (البيئة المبنية)",
+    foundation_arts_interior: "التمهيدي في الفنون (التصميم الداخلي)",
+    foundation_arts_fashion: "التمهيدي في الفنون (تصميم الأزياء)",
+    foundation_science: "التمهيدي في العلوم",
+    foundation_it: "التمهيدي في تكنولوجيا المعلومات",
+
+    // DIPLOMA PROGRAMS
+    diploma_accounting: "دبلوم في المحاسبة",
+    "2_4_years": "سنتان وأربعة أشهر 2.4",
+    year_1_accounting: "السنة الأولى: 2,400",
+    year_2_accounting: "السنة الثانية: 2,126",
+    year_3_accounting: "السنة الثالثة: 1,254",
+
+    diploma_management: "دبلوم في الإدارة",
+    "2_5_years": " 2.5 سنتان ونصف ",
+    year_1_management: "السنة الأولى: 2,400",
+    year_2_management: "السنة الثانية: 2,126",
+    year_3_management: "السنة الثالثة: 1,194",
+
+    diploma_arch_tech: "دبلوم في التكنولوجيا المعمارية",
+    "3_years": " 3 ثلاثة سنوات ونصف",
+    year_1_arch_tech: "السنة الأولى: 2,400",
+    year_2_arch_tech: "السنة الثانية: 2,126",
+    year_3_arch_tech: "السنة الثالثة: 1,374",
+
+    diploma_business_mgmt: "دبلوم في إدارة الأعمال",
+    year_1_business_mgmt: "السنة الأولى: 2,400",
+    year_2_business_mgmt: "السنة الثانية: 2,126",
+    year_3_business_mgmt: "السنة الثالثة: 1,194",
+
+    diploma_civil_eng: "دبلوم في الهندسة المدنية",
+    year_1_civil_eng: "السنة الأولى: 2,400",
+    year_2_civil_eng: "السنة الثانية: 2,126",
+    year_3_civil_eng: "السنة الثالثة: 1,214",
+
+    diploma_culinary_arts: "دبلوم في فنون الطهي",
+    year_1_culinary_arts: "السنة الأولى: 2,400",
+    year_2_culinary_arts: "السنة الثانية: 2,126",
+    year_3_culinary_arts: "السنة الثالثة: 1,794",
+
+    diploma_early_child_edu: "دبلوم في تعليم الطفولة المبكرة",
+    year_1_early_child_edu: "السنة الأولى: 2,488",
+    year_2_early_child_edu: "السنة الثانية: 2,204",
+    year_3_early_child_edu: "السنة الثالثة: 1,964",
+
+    diploma_early_child_edu_odl: "دبلوم في تعليم الطفولة المبكرة – التعليم عن بعد",
+    year_1_early_child_edu_odl: "السنة الأولى: 1,577",
+    year_2_early_child_edu_odl: "السنة الثانية: 1,577",
+    year_3_early_child_edu_odl: "السنة الثالثة: 1,666",
+
+    diploma_fashion_design: "دبلوم في تصميم الأزياء",
+    year_1_fashion_design: "السنة الأولى: 2,560",
+    year_2_fashion_design: "السنة الثانية: 2,204",
+    year_3_fashion_design: "السنة الثالثة: 1,218",
+
+    diploma_graphic_design: "دبلوم في التصميم الجرافيكي",
+    year_1_graphic_design: "السنة الأولى: 2,560",
+    year_2_graphic_design: "السنة الثانية: 2,266",
+    year_3_graphic_design: "السنة الثالثة: 1,626",
+
+    diploma_hotel_mgmt: "دبلوم إدارة الفنادق",
+    year_1_hotel_mgmt: "السنة الأولى: 2,560",
+    year_2_hotel_mgmt: "السنة الثانية: 2,226",
+    year_3_hotel_mgmt: "السنة الثالثة: 1,626",
+
+    diploma_hr_mgmt: "دبلوم في إدارة الموارد البشرية",
+    year_1_hr_mgmt: "السنة الأولى: 2,400",
+    year_2_hr_mgmt: "السنة الثانية: 2,126",
+    year_3_hr_mgmt: "السنة الثالثة: 1,194",
+
+    diploma_it: "دبلوم في تكنولوجيا المعلومات",
+    year_1_it: "السنة الأولى: 2,400",
+    year_2_it: "السنة الثانية: 2,126",
+    year_3_it: "السنة الثالثة: 1,254",
+
+    diploma_interior_design: "دبلوم في التصميم الداخلي",
+    year_1_interior_design: "السنة الأولى: 2,560",
+    year_2_interior_design: "السنة الثانية: 2,266",
+    year_3_interior_design: "السنة الثالثة: 1,626",
+
+    diploma_islamic_banking: "دبلوم في البنوك الإسلامية",
+    year_1_islamic_banking: "السنة الأولى: 2,488",
+    year_2_islamic_banking: "السنة الثانية: 2,204",
+    year_3_islamic_banking: "السنة الثالثة: 1,964",
+
+    diploma_mass_comm: "دبلوم في الإعلام الجماهيري",
+    year_1_mass_comm: "السنة الأولى: 2,488",
+    year_2_mass_comm: "السنة الثانية: 2,204",
+    year_3_mass_comm: "السنة الثالثة: 1,218",
+
+    diploma_mechanical_eng: "دبلوم في الهندسة الميكانيكية",
+    year_1_mechanical_eng: "السنة الأولى: 2,439",
+    year_2_mechanical_eng: "السنة الثانية: 2,160",
+    year_3_mechanical_eng: "السنة الثالثة: 1,480",
+
+    diploma_med_lab_tech: "دبلوم في تكنولوجيا المختبرات الطبية",
+    year_1_med_lab_tech: "السنة الأولى: 11,579",
+    year_2_med_lab_tech: "السنة الثانية: 3,244",
+    year_3_med_lab_tech: "السنة الثالثة: 3,011",
+
+    diploma_nursing: "دبلوم في التمريض",
+    year_1_nursing: "السنة الأولى: 3,022",
+    year_2_nursing: "السنة الثانية: 3,784",
+    year_3_nursing: "السنة الثالثة: 3,450",
+
+    diploma_osh: "دبلوم في الصحة والسلامة المهنية",
+    year_1_osh: "السنة الأولى: 2,947",
+    year_2_osh: "السنة الثانية: 3,708",
+    year_3_osh: "السنة الثالثة: 3,441",
+
+    diploma_office_mgmt: "دبلوم في إدارة المكاتب",
+    year_1_office_mgmt: "السنة الأولى: 2,400",
+    year_2_office_mgmt: "السنة الثانية: 2,126",
+    year_3_office_mgmt: "السنة الثالثة: 1,214",
+
+    diploma_env_health: "دبلوم في الصحة البيئية",
+    year_1_env_health: "السنة الأولى: 2,947",
+    year_2_env_health: "السنة الثانية: 3,708",
+    year_3_env_health: "السنة الثالثة: 3,441",
+
+    diploma_corp_comm: "دبلوم في الاتصال المؤسسي",
+    year_1_corp_comm: "السنة الأولى: 2,488",
+    year_2_corp_comm: "السنة الثانية: 2,204",
+    year_3_corp_comm: "السنة الثالثة: 1,218",
+
+    // BACHELOR PROGRAMS
+bachelor_graphic_design: "بكالوريوس في التصميم الجرافيكي (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_graphic_design: "السنة الأولى: 2,933",
+year_2_graphic_design: "السنة الثانية: 3,733",
+year_3_graphic_design: "السنة الثالثة: 3,253",
+
+bachelor_applied_psychology: "بكالوريوس في علم النفس التطبيقي (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_applied_psychology: "السنة الأولى: 2,933",
+year_2_applied_psychology: "السنة الثانية: 3,733",
+year_3_applied_psychology: "السنة الثالثة: 3,253",
+
+bachelor_business_admin: "بكالوريوس في إدارة الأعمال (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_business_admin: "السنة الأولى: 2,933",
+year_2_business_admin: "السنة الثانية: 3,386",
+year_3_business_admin: "السنة الثالثة: 2,026",
+
+bachelor_business_admin_odl: "بكالوريوس في إدارة الأعمال (مع مرتبة الشرف) – التعليم عن بعد",
+"3_years": "3 سنوات",
+year_1_business_admin_odl: "السنة الأولى: 1,889",
+year_2_business_admin_odl: "السنة الثانية: 1,889",
+year_3_business_admin_odl: "السنة الثالثة: 1,889",
+
+bachelor_corp_comm: "بكالوريوس في الاتصال المؤسسي (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_corp_comm: "السنة الأولى: 2,794",
+year_2_corp_comm: "السنة الثانية: 3,226",
+year_3_corp_comm: "السنة الثالثة: 2,832",
+
+bachelor_mass_comm: "بكالوريوس في الإعلام الجماهيري (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_mass_comm: "السنة الأولى: 2,794",
+year_2_mass_comm: "السنة الثانية: 3,226",
+year_3_mass_comm: "السنة الثالثة: 3,223",
+
+bachelor_cs_software_eng: "بكالوريوس في علوم الحاسوب – هندسة البرمجيات (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_cs_software_eng: "السنة الأولى: 2,933",
+year_2_cs_software_eng: "السنة الثانية: 3,386",
+year_3_cs_software_eng: "السنة الثالثة: 3,213",
+
+bachelor_education_tesl: "بكالوريوس في التربية – TESL (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_education_tesl: "السنة الأولى: 2,852",
+year_2_education_tesl: "السنة الثانية: 3,293",
+year_3_education_tesl: "السنة الثالثة: 2,845",
+
+bachelor_it: "بكالوريوس في تكنولوجيا المعلومات (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_it: "السنة الأولى: 2,933",
+year_2_it: "السنة الثانية: 3,386",
+year_3_it: "السنة الثالثة: 3,213",
+
+bachelor_accounting_finance: "بكالوريوس في المحاسبة والتمويل (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_accounting_finance: "السنة الأولى: 3,055",
+year_2_accounting_finance: "السنة الثانية: 3,083",
+year_3_accounting_finance: "السنة الثالثة: 1,494",
+
+bachelor_fashion_design: "بكالوريوس في تصميم الأزياء (مع مرتبة الشرف) – مزدوج الشهادة (فرنسا)",
+"3_years": "3 سنوات",
+year_1_fashion_design: "السنة الأولى: 3,422",
+year_2_fashion_design: "السنة الثانية: 4,355",
+year_3_fashion_design: "السنة الثالثة: 4,355",
+
+bachelor_hospitality_mgmt: "بكالوريوس في إدارة الضيافة (مع مرتبة الشرف) – مزدوج الشهادة (Vatel)",
+"3_years": "3 سنوات",
+year_1_hospitality_mgmt: "السنة الأولى: 3,055",
+year_2_hospitality_mgmt: "السنة الثانية: 3,500",
+year_3_hospitality_mgmt: "السنة الثالثة: 3,114",
+
+bachelor_osh: "بكالوريوس في السلامة والصحة المهنية (مع مرتبة الشرف)",
+"4_years": "4 سنوات",
+year_1_osh: "السنة الأولى: 3,759",
+year_2_osh: "السنة الثانية: 3,759",
+year_3_osh: "السنة الثالثة: 3,759",
+year_4_osh: "السنة الرابعة: 1,258",
+
+bachelor_biomedical: "بكالوريوس في العلوم الطبية الحيوية (مع مرتبة الشرف)",
+"4_years": "4 سنوات",
+year_1_biomedical: "السنة الأولى: 3,759",
+year_2_biomedical: "السنة الثانية: 3,759",
+year_3_biomedical: "السنة الثالثة: 3,759",
+year_4_biomedical: "السنة الرابعة: 1,258",
+
+bachelor_accounting: "بكالوريوس في المحاسبة (مع مرتبة الشرف)",
+"3_6_years": "3.6 سنوات",
+year_1_accounting: "السنة الأولى: 2,933",
+year_2_accounting: "السنة الثانية: 2,746",
+year_3_accounting: "السنة الثالثة: 2,746",
+year_4_accounting: "السنة الرابعة: 1,280",
+
+bachelor_env_health: "بكالوريوس في الصحة البيئية (مع مرتبة الشرف)",
+"4_years": "4 سنوات",
+year_1_env_health: "السنة الأولى: 3,222",
+year_2_env_health: "السنة الثانية: 3,222",
+year_3_env_health: "السنة الثالثة: 3,222",
+year_4_env_health: "السنة الرابعة: 1,078",
+
+bachelor_civil_eng: "بكالوريوس في الهندسة المدنية (مع مرتبة الشرف)",
+"4_years": "4 سنوات",
+year_1_civil_eng: "السنة الأولى: 3,066",
+year_2_civil_eng: "السنة الثانية: 3,866",
+year_3_civil_eng: "السنة الثالثة: 3,866",
+year_4_civil_eng: "السنة الرابعة: 1,040",
+
+bachelor_mechanical_eng: "بكالوريوس في الهندسة الميكانيكية (مع مرتبة الشرف)",
+"4_years": "4 سنوات",
+year_1_mechanical_eng: "السنة الأولى: 3,066",
+year_2_mechanical_eng: "السنة الثانية: 3,866",
+year_3_mechanical_eng: "السنة الثالثة: 3,866",
+year_4_mechanical_eng: "السنة الرابعة: 440",
+
+bachelor_arch_design: "بكالوريوس في التصميم المعماري (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_arch_design: "السنة الأولى: 2,852",
+year_2_arch_design: "السنة الثانية: 3,630",
+year_3_arch_design: "السنة الثالثة: 3,083",
+
+bachelor_interior_design: "بكالوريوس في التصميم الداخلي (مع مرتبة الشرف)",
+"3_5_years": "3.5 سنوات",
+year_1_interior_design: "السنة الأولى: 2,852",
+year_2_interior_design: "السنة الثانية: 3,630",
+year_3_interior_design: "السنة الثالثة: 2,927",
+
+bachelor_multimedia: "بكالوريوس في الوسائط المتعددة (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_multimedia: "السنة الأولى: 2,933",
+year_2_multimedia: "السنة الثانية: 3,733",
+year_3_multimedia: "السنة الثالثة: 2,240",
+
+bachelor_education_early_child: "بكالوريوس في التربية – تعليم الطفولة المبكرة (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_education_early_child: "السنة الأولى: 2,445",
+year_2_education_early_child: "السنة الثانية: 2,822",
+year_3_education_early_child: "السنة الثالثة: 1,665",
+
+bachelor_journalism: "بكالوريوس في الصحافة (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_journalism: "السنة الأولى: 2,933",
+year_2_journalism: "السنة الثانية: 3,386",
+year_3_journalism: "السنة الثالثة: 2,920",
+
+bachelor_eng_mgmt: "بكالوريوس في إدارة الهندسة (مع مرتبة الشرف)",
+"3_years": "3 سنوات",
+year_1_eng_mgmt: "السنة الأولى: 2,852",
+year_2_eng_mgmt: "السنة الثانية: 3,293",
+year_3_eng_mgmt: "السنة الثالثة: 2,502",
+
+bachelor_nursing: "بكالوريوس في التمريض (مع مرتبة الشرف)",
+"4_years": "4 سنوات",
+year_1_nursing: "السنة الأولى: 3,022",
+year_2_nursing: "السنة الثانية: 2,400",
+year_3_nursing: "السنة الثالثة: 2,400",
+year_4_nursing: "السنة الرابعة: 1,644",
+
+// MASTER PROGRAMS – AR
+
+master_mba: "ماجستير إدارة الأعمال (MBA)",
+master_mba_duration: "سنة واحدة",
+year_1_master_mba: "السنة الأولى: 4,248",
+
+master_msc_ba_research: "ماجستير العلوم في إدارة الأعمال (بحث)",
+master_msc_ba_research_duration: "سنتان",
+year_1_master_msc_ba_research: "السنة الأولى: 2,556",
+year_2_master_msc_ba_research: "السنة الثانية: 1,164",
+
+master_msc_ba_odl: "ماجستير العلوم في إدارة الأعمال – التعليم عن بُعد",
+master_msc_ba_odl_duration: "سنتان",
+year_1_master_msc_ba_odl: "السنة الأولى: 2,556",
+year_2_master_msc_ba_odl: "السنة الثانية: 1,164",
+
+master_mit: "ماجستير تكنولوجيا المعلومات (MIT)",
+master_mit_duration: "سنة واحدة",
+year_1_master_mit: "السنة الأولى: 3,720",
+
+master_macc: "ماجستير المحاسبة (MACC)",
+master_macc_duration: "سنة واحدة",
+year_1_master_macc: "السنة الأولى: 4,248",
+
+master_med: "ماجستير التربية (MED)",
+master_med_duration: "سنة واحدة",
+year_1_master_med: "السنة الأولى: 3,720",
+
+master_mme: "ماجستير الهندسة الميكانيكية (MME)",
+master_mme_duration: "سنة واحدة",
+year_1_master_mme: "السنة الأولى: 3,720",
+
+master_marc: "ماجستير العمارة (M.ARC)",
+master_marc_duration: "سنتان",
+year_1_master_marc: "السنة الأولى: 2,556",
+year_2_master_marc: "السنة الثانية: 1,164",
+
+master_arch_project_mgmt: "ماجستير إدارة مشاريع العمارة",
+master_arch_project_mgmt_duration: "سنتان",
+year_1_master_arch_project_mgmt: "السنة الأولى: 2,556",
+year_2_master_arch_project_mgmt: "السنة الثانية: 1,164",
+
+master_sport_studies_research: "ماجستير دراسات الرياضة (بحث)",
+master_sport_studies_research_duration: "سنتان",
+year_1_master_sport_studies_research: "السنة الأولى: 2,556",
+year_2_master_sport_studies_research: "السنة الثانية: 1,164",
+
+master_creative_industries_comm: "ماجستير الصناعات الإبداعية والاتصال",
+master_creative_industries_comm_duration: "سنة واحدة",
+year_1_master_creative_industries_comm: "السنة الأولى: 3,720",
+
+
+
+// DOCTOR PROGRAMS – AR
+
+doctor_phdba: "دكتوراه الفلسفة في إدارة الأعمال",
+doctor_phdba_year_1: "السنة الأولى: 2,889",
+doctor_phdba_year_2: "السنة الثانية: 3,156",
+doctor_phdba_year_3: "السنة الثالثة: 1,914",
+
+doctor_dba: "دكتوراه إدارة الأعمال",
+doctor_dba_year_1: "السنة الأولى: 2,889",
+doctor_dba_year_2: "السنة الثانية: 3,156",
+doctor_dba_year_3: "السنة الثالثة: 3,048",
+
+doctor_phd_design: "دكتوراه الفلسفة في التصميم",
+doctor_phd_design_year_1: "السنة الأولى: 2,889",
+doctor_phd_design_year_2: "السنة الثانية: 3,156",
+doctor_phd_design_year_3: "السنة الثالثة: 1,914",
+
+doctor_phd_edu: "دكتوراه الفلسفة في التربية",
+doctor_phd_edu_year_1: "السنة الأولى: 2,889",
+doctor_phd_edu_year_2: "السنة الثانية: 3,156",
+doctor_phd_edu_year_3: "السنة الثالثة: 1,914",
+
+doctor_phd_it: "دكتوراه الفلسفة في تقنية المعلومات",
+doctor_phd_it_year_1: "السنة الأولى: 2,888",
+doctor_phd_it_year_2: "السنة الثانية: 3,155",
+doctor_phd_it_year_3: "السنة الثالثة: 2,800",
+
+doctor_edu: "دكتوراه في التربية",
+doctor_edu_year_1: "السنة الأولى: 2,889",
+doctor_edu_year_2: "السنة الثانية: 3,156",
+doctor_edu_year_3: "السنة الثالثة: 1,914",
+
+doctor_phd_performing: "دكتوراه الفلسفة في الفنون الأدائية",
+doctor_phd_performing_year_1: "السنة الأولى: 2,888",
+doctor_phd_performing_year_2: "السنة الثانية: 3,155",
+doctor_phd_performing_year_3: "السنة الثالثة: 2,453",
+
+doctor_phd_sport: "دكتوراه الفلسفة في الدراسات الرياضية",
+doctor_phd_sport_year_1: "السنة الأولى: 2,888",
+doctor_phd_sport_year_2: "السنة الثانية: 3,155",
+doctor_phd_sport_year_3: "السنة الثالثة: 2,453",
+
+doctor_phd_built: "دكتوراه الفلسفة في البيئة المبنية",
+doctor_phd_built_year_1: "السنة الأولى: 2,888",
+doctor_phd_built_year_2: "السنة الثانية: 3,155",
+doctor_phd_built_year_3: "السنة الثالثة: 2,800",
+
+// PAGE 3
+student_type: "اختر نوع الطالب",
+international: "طالب دولي",
+local: "طالب محلي (ماليزي)",
+back: "⬅ رجوع",
+
+// PAGE 4
+form_text: "يرجى تعبئة معلوماتك الشخصية أدناه:",
+submit: "إرسال",
+
+// PAGE 5
+scan_qr: "امسح رمز QR الرسمي لجامعة سيتي",
+qr_text: "يتم التسجيل مباشرة من قبل موظفي جامعة سيتي.",
+done: "تم",
+
+// PAGE 6
+thanks: "شكراً لك 🤝",
+received: "تم استلام طلبك بنجاح.",
+start: "العودة للبداية",
+  },
+
+  // MALAY TRANSLATIONS
+  bm: {
+
+    // PAGE 1
+p1_title: "Belajar Dengan Lebih Bijak di Malaysia",
+p1_text: "City University Malaysia menawarkan program berfokus industri dengan laluan fleksibel untuk pelajar tempatan dan antarabangsa.",
+about_btn: "Tentang CityU",
+register_btn: "Daftar Sekarang",
+
+// PAGE 2
+about_title: "Tentang City University",
+about_text: "City University Malaysia ialah universiti swasta terkemuka yang menawarkan program berfokus industri kepada pelajar tempatan dan antarabangsa.",
+back: "Kembali",
+ gallery: "Galeri",
+    programs: "Program",
+    
+    program: "Program",
+    duration: "Tempoh",
+    tuition_fee: "Yuran Pengajian (USD)",
+
+    year: "Tahun",
+    years: "Tahun",
+
+    year_1: "Tahun 1",
+    year_2: "Tahun 2",
+    year_3: "Tahun 3",
+
+    // FOUNDATION PROGRAMS
+    foundation_business: "Asas dalam Perniagaan",
+    foundation_arts_communication: "Asas dalam Seni (Komunikasi)",
+    foundation_arts_english: "Asas dalam Seni (Bahasa Inggeris)",
+    foundation_arts_graphic: "Asas dalam Seni (Reka Bentuk Grafik & Multimedia)",
+    foundation_arts_built_env: "Asas dalam Seni (Persekitaran Binaan)",
+    foundation_arts_interior: "Asas dalam Seni (Reka Bentuk Dalaman)",
+    foundation_arts_fashion: "Asas dalam Seni (Reka Bentuk Fesyen)",
+    foundation_science: "Asas dalam Sains",
+    foundation_it: "Asas dalam Teknologi Maklumat",
+
+    // DIPLOMA PROGRAMS
+    diploma_accounting: "Diploma dalam Perakaunan",
+    "2_4_years": "2.4 Tahun",
+    year_1_accounting: "Tahun 1: 2,400",
+    year_2_accounting: "Tahun 2: 2,126",
+    year_3_accounting: "Tahun 3: 1,254",
+
+    diploma_management: "Diploma dalam Pengurusan",
+    "2_5_years": "2.5 Tahun",
+    year_1_management: "Tahun 1: 2,400",
+    year_2_management: "Tahun 2: 2,126",
+    year_3_management: "Tahun 3: 1,194",
+
+    diploma_arch_tech: "Diploma dalam Teknologi Senibina",
+    "3_years": "3 Tahun",
+    year_1_arch_tech: "Tahun 1: 2,400",
+    year_2_arch_tech: "Tahun 2: 2,126",
+    year_3_arch_tech: "Tahun 3: 1,374",
+
+    diploma_business_mgmt: "Diploma dalam Pengurusan Perniagaan",
+    year_1_business_mgmt: "Tahun 1: 2,400",
+    year_2_business_mgmt: "Tahun 2: 2,126",
+    year_3_business_mgmt: "Tahun 3: 1,194",
+
+    diploma_civil_eng: "Diploma dalam Kejuruteraan Awam",
+    year_1_civil_eng: "Tahun 1: 2,400",
+    year_2_civil_eng: "Tahun 2: 2,126",
+    year_3_civil_eng: "Tahun 3: 1,214",
+
+    diploma_culinary_arts: "Diploma dalam Seni Kulinari",
+    year_1_culinary_arts: "Tahun 1: 2,400",
+    year_2_culinary_arts: "Tahun 2: 2,126",
+    year_3_culinary_arts: "Tahun 3: 1,794",
+
+    diploma_early_child_edu: "Diploma dalam Pendidikan Kanak-Kanak Awal",
+    year_1_early_child_edu: "Tahun 1: 2,488",
+    year_2_early_child_edu: "Tahun 2: 2,204",
+    year_3_early_child_edu: "Tahun 3: 1,964",
+
+    diploma_early_child_edu_odl: "Diploma dalam Pendidikan Kanak-Kanak Awal – ODL",
+    year_1_early_child_edu_odl: "Tahun 1: 1,577",
+    year_2_early_child_edu_odl: "Tahun 2: 1,577",
+    year_3_early_child_edu_odl: "Tahun 3: 1,666",
+
+    diploma_fashion_design: "Diploma dalam Reka Fesyen",
+    year_1_fashion_design: "Tahun 1: 2,560",
+    year_2_fashion_design: "Tahun 2: 2,204",
+    year_3_fashion_design: "Tahun 3: 1,218",
+
+    diploma_graphic_design: "Diploma dalam Reka Bentuk Grafik",
+    year_1_graphic_design: "Tahun 1: 2,560",
+    year_2_graphic_design: "Tahun 2: 2,266",
+    year_3_graphic_design: "Tahun 3: 1,626",
+
+    diploma_hotel_mgmt: "Diploma dalam Pengurusan Hotel",
+    year_1_hotel_mgmt: "Tahun 1: 2,560",
+    year_2_hotel_mgmt: "Tahun 2: 2,226",
+    year_3_hotel_mgmt: "Tahun 3: 1,626",
+
+    diploma_hr_mgmt: "Diploma dalam Pengurusan Sumber Manusia",
+    year_1_hr_mgmt: "Tahun 1: 2,400",
+    year_2_hr_mgmt: "Tahun 2: 2,126",
+    year_3_hr_mgmt: "Tahun 3: 1,194",
+
+    diploma_it: "Diploma dalam Teknologi Maklumat",
+    year_1_it: "Tahun 1: 2,400",
+    year_2_it: "Tahun 2: 2,126",
+    year_3_it: "Tahun 3: 1,254",
+
+    diploma_interior_design: "Diploma dalam Reka Dalaman",
+    year_1_interior_design: "Tahun 1: 2,560",
+    year_2_interior_design: "Tahun 2: 2,266",
+    year_3_interior_design: "Tahun 3: 1,626",
+
+    diploma_islamic_banking: "Diploma dalam Perbankan Islam",
+    year_1_islamic_banking: "Tahun 1: 2,488",
+    year_2_islamic_banking: "Tahun 2: 2,204",
+    year_3_islamic_banking: "Tahun 3: 1,964",
+
+    diploma_mass_comm: "Diploma dalam Komunikasi Massa",
+    year_1_mass_comm: "Tahun 1: 2,488",
+    year_2_mass_comm: "Tahun 2: 2,204",
+    year_3_mass_comm: "Tahun 3: 1,218",
+
+    diploma_mechanical_eng: "Diploma dalam Kejuruteraan Mekanikal",
+    year_1_mechanical_eng: "Tahun 1: 2,439",
+    year_2_mechanical_eng: "Tahun 2: 2,160",
+    year_3_mechanical_eng: "Tahun 3: 1,480",
+
+    diploma_med_lab_tech: "Diploma dalam Teknologi Makmal Perubatan",
+    year_1_med_lab_tech: "Tahun 1: 11,579",
+    year_2_med_lab_tech: "Tahun 2: 3,244",
+    year_3_med_lab_tech: "Tahun 3: 3,011",
+
+    diploma_nursing: "Diploma dalam Kejururawatan",
+    year_1_nursing: "Tahun 1: 3,022",
+    year_2_nursing: "Tahun 2: 3,784",
+    year_3_nursing: "Tahun 3: 3,450",
+
+    diploma_osh: "Diploma dalam Keselamatan & Kesihatan Pekerjaan",
+    year_1_osh: "Tahun 1: 2,947",
+    year_2_osh: "Tahun 2: 3,708",
+    year_3_osh: "Tahun 3: 3,441",
+
+    diploma_office_mgmt: "Diploma dalam Pengurusan Pejabat",
+    year_1_office_mgmt: "Tahun 1: 2,400",
+    year_2_office_mgmt: "Tahun 2: 2,126",
+    year_3_office_mgmt: "Tahun 3: 1,214",
+
+    diploma_env_health: "Diploma dalam Kesihatan Persekitaran",
+    year_1_env_health: "Tahun 1: 2,947",
+    year_2_env_health: "Tahun 2: 3,708",
+    year_3_env_health: "Tahun 3: 3,441",
+
+    diploma_corp_comm: "Diploma dalam Komunikasi Korporat",
+    year_1_corp_comm: "Tahun 1: 2,488",
+    year_2_corp_comm: "Tahun 2: 2,204",
+    year_3_corp_comm: "Tahun 3: 1,218",
+
+    // BACHELOR PROGRAMS
+bachelor_graphic_design: "Ijazah Sarjana Muda Reka Grafik (Kepujian)",
+"3_years": "3 Tahun",
+year_1_graphic_design: "Tahun 1: 2,933",
+year_2_graphic_design: "Tahun 2: 3,733",
+year_3_graphic_design: "Tahun 3: 3,253",
+
+bachelor_applied_psychology: "Ijazah Sarjana Muda Psikologi Gunaan (Kepujian)",
+"3_years": "3 Tahun",
+year_1_applied_psychology: "Tahun 1: 2,933",
+year_2_applied_psychology: "Tahun 2: 3,733",
+year_3_applied_psychology: "Tahun 3: 3,253",
+
+bachelor_business_admin: "Ijazah Sarjana Muda Pentadbiran Perniagaan (Kepujian)",
+"3_years": "3 Tahun",
+year_1_business_admin: "Tahun 1: 2,933",
+year_2_business_admin: "Tahun 2: 3,386",
+year_3_business_admin: "Tahun 3: 2,026",
+
+bachelor_business_admin_odl: "Ijazah Sarjana Muda Pentadbiran Perniagaan (Kepujian) – ODL",
+"3_years": "3 Tahun",
+year_1_business_admin_odl: "Tahun 1: 1,889",
+year_2_business_admin_odl: "Tahun 2: 1,889",
+year_3_business_admin_odl: "Tahun 3: 1,889",
+
+bachelor_corp_comm: "Ijazah Sarjana Muda Komunikasi Korporat (Kepujian)",
+"3_years": "3 Tahun",
+year_1_corp_comm: "Tahun 1: 2,794",
+year_2_corp_comm: "Tahun 2: 3,226",
+year_3_corp_comm: "Tahun 3: 2,832",
+
+bachelor_mass_comm: "Ijazah Sarjana Muda Komunikasi Massa (Kepujian)",
+"3_years": "3 Tahun",
+year_1_mass_comm: "Tahun 1: 2,794",
+year_2_mass_comm: "Tahun 2: 3,226",
+year_3_mass_comm: "Tahun 3: 3,223",
+
+bachelor_cs_software_eng: "Ijazah Sarjana Muda Sains Komputer – Kejuruteraan Perisian (Kepujian)",
+"3_years": "3 Tahun",
+year_1_cs_software_eng: "Tahun 1: 2,933",
+year_2_cs_software_eng: "Tahun 2: 3,386",
+year_3_cs_software_eng: "Tahun 3: 3,213",
+
+bachelor_education_tesl: "Ijazah Sarjana Muda Pendidikan – TESL (Kepujian)",
+"3_years": "3 Tahun",
+year_1_education_tesl: "Tahun 1: 2,852",
+year_2_education_tesl: "Tahun 2: 3,293",
+year_3_education_tesl: "Tahun 3: 2,845",
+
+bachelor_it: "Ijazah Sarjana Muda Teknologi Maklumat (Kepujian)",
+"3_years": "3 Tahun",
+year_1_it: "Tahun 1: 2,933",
+year_2_it: "Tahun 2: 3,386",
+year_3_it: "Tahun 3: 3,213",
+
+bachelor_accounting_finance: "Ijazah Sarjana Muda Perakaunan & Kewangan (Kepujian)",
+"3_years": "3 Tahun",
+year_1_accounting_finance: "Tahun 1: 3,055",
+year_2_accounting_finance: "Tahun 2: 3,083",
+year_3_accounting_finance: "Tahun 3: 1,494",
+
+bachelor_fashion_design: "Ijazah Sarjana Muda Reka Fesyen (Kepujian) – Dual Award (Perancis)",
+"3_years": "3 Tahun",
+year_1_fashion_design: "Tahun 1: 3,422",
+year_2_fashion_design: "Tahun 2: 4,355",
+year_3_fashion_design: "Tahun 3: 4,355",
+
+bachelor_hospitality_mgmt: "Ijazah Sarjana Muda Pengurusan Hospitaliti (Kepujian) – Dual Award (Vatel)",
+"3_years": "3 Tahun",
+year_1_hospitality_mgmt: "Tahun 1: 3,055",
+year_2_hospitality_mgmt: "Tahun 2: 3,500",
+year_3_hospitality_mgmt: "Tahun 3: 3,114",
+
+bachelor_osh: "Ijazah Sarjana Muda Keselamatan & Kesihatan Pekerjaan (Kepujian)",
+"4_years": "4 Tahun",
+year_1_osh: "Tahun 1: 3,759",
+year_2_osh: "Tahun 2: 3,759",
+year_3_osh: "Tahun 3: 3,759",
+year_4_osh: "Tahun 4: 1,258",
+
+bachelor_biomedical: "Ijazah Sarjana Muda Sains Bioperubatan (Kepujian)",
+"4_years": "4 Tahun",
+year_1_biomedical: "Tahun 1: 3,759",
+year_2_biomedical: "Tahun 2: 3,759",
+year_3_biomedical: "Tahun 3: 3,759",
+year_4_biomedical: "Tahun 4: 1,258",
+
+bachelor_accounting: "Ijazah Sarjana Muda Perakaunan (Kepujian)",
+"3_6_years": "3.6 Tahun",
+year_1_accounting: "Tahun 1: 2,933",
+year_2_accounting: "Tahun 2: 2,746",
+year_3_accounting: "Tahun 3: 2,746",
+year_4_accounting: "Tahun 4: 1,280",
+
+bachelor_env_health: "Ijazah Sarjana Muda Kesihatan Persekitaran (Kepujian)",
+"4_years": "4 Tahun",
+year_1_env_health: "Tahun 1: 3,222",
+year_2_env_health: "Tahun 2: 3,222",
+year_3_env_health: "Tahun 3: 3,222",
+year_4_env_health: "Tahun 4: 1,078",
+
+bachelor_civil_eng: "Ijazah Sarjana Muda Kejuruteraan Awam (Kepujian)",
+"4_years": "4 Tahun",
+year_1_civil_eng: "Tahun 1: 3,066",
+year_2_civil_eng: "Tahun 2: 3,866",
+year_3_civil_eng: "Tahun 3: 3,866",
+year_4_civil_eng: "Tahun 4: 1,040",
+
+bachelor_mechanical_eng: "Ijazah Sarjana Muda Kejuruteraan Mekanikal (Kepujian)",
+"4_years": "4 Tahun",
+year_1_mechanical_eng: "Tahun 1: 3,066",
+year_2_mechanical_eng: "Tahun 2: 3,866",
+year_3_mechanical_eng: "Tahun 3: 3,866",
+year_4_mechanical_eng: "Tahun 4: 440",
+
+bachelor_arch_design: "Ijazah Sarjana Muda Reka Bentuk Senibina (Kepujian)",
+"3_years": "3 Tahun",
+year_1_arch_design: "Tahun 1: 2,852",
+year_2_arch_design: "Tahun 2: 3,630",
+year_3_arch_design: "Tahun 3: 3,083",
+
+bachelor_interior_design: "Ijazah Sarjana Muda Reka Bentuk Dalaman (Kepujian)",
+"3_5_years": "3.5 Tahun",
+year_1_interior_design: "Tahun 1: 2,852",
+year_2_interior_design: "Tahun 2: 3,630",
+year_3_interior_design: "Tahun 3: 2,927",
+
+bachelor_multimedia: "Ijazah Sarjana Muda Multimedia (Kepujian)",
+"3_years": "3 Tahun",
+year_1_multimedia: "Tahun 1: 2,933",
+year_2_multimedia: "Tahun 2: 3,733",
+year_3_multimedia: "Tahun 3: 2,240",
+
+bachelor_education_early_child: "Ijazah Sarjana Muda Pendidikan Awal Kanak-kanak (Kepujian)",
+"3_years": "3 Tahun",
+year_1_education_early_child: "Tahun 1: 2,445",
+year_2_education_early_child: "Tahun 2: 2,822",
+year_3_education_early_child: "Tahun 3: 1,665",
+
+bachelor_journalism: "Ijazah Sarjana Muda Kewartawanan (Kepujian)",
+"3_years": "3 Tahun",
+year_1_journalism: "Tahun 1: 2,933",
+year_2_journalism: "Tahun 2: 3,386",
+year_3_journalism: "Tahun 3: 2,920",
+
+bachelor_eng_mgmt: "Ijazah Sarjana Muda Pengurusan Kejuruteraan (Kepujian)",
+"3_years": "3 Tahun",
+year_1_eng_mgmt: "Tahun 1: 2,852",
+year_2_eng_mgmt: "Tahun 2: 3,293",
+year_3_engineering_mgmt: "Tahun 3: 2,502",
+
+bachelor_nursing: "Ijazah Sarjana Muda Kejururawatan (Kepujian)",
+"4_years": "4 Tahun",
+year_1_nursing: "Tahun 1: 3,022",
+year_2_nursing: "Tahun 2: 2,400",
+year_3_nursing: "Tahun 3: 2,400",
+year_4_nursing: "Tahun 4: 1,644",
+
+// MASTER PROGRAMS – ML
+
+master_mba: "Sarjana Pentadbiran Perniagaan (MBA)",
+master_mba_duration: "1 Tahun",
+year_1_master_mba: "Tahun 1: 4,248",
+
+master_msc_ba_research: "Sarjana Sains dalam Pentadbiran Perniagaan (Penyelidikan)",
+master_msc_ba_research_duration: "2 Tahun",
+year_1_master_msc_ba_research: "Tahun 1: 2,556",
+year_2_master_msc_ba_research: "Tahun 2: 1,164",
+
+master_msc_ba_odl: "Sarjana Sains dalam Pentadbiran Perniagaan – ODL",
+master_msc_ba_odl_duration: "2 Tahun",
+year_1_master_msc_ba_odl: "Tahun 1: 2,556",
+year_2_master_msc_ba_odl: "Tahun 2: 1,164",
+
+master_mit: "Sarjana Teknologi Maklumat (MIT)",
+master_mit_duration: "1 Tahun",
+year_1_master_mit: "Tahun 1: 3,720",
+
+master_macc: "Sarjana Perakaunan (MACC)",
+master_macc_duration: "1 Tahun",
+year_1_master_macc: "Tahun 1: 4,248",
+
+master_med: "Sarjana Pendidikan (MED)",
+master_med_duration: "1 Tahun",
+year_1_master_med: "Tahun 1: 3,720",
+
+master_mme: "Sarjana Kejuruteraan Mekanikal (MME)",
+master_mme_duration: "1 Tahun",
+year_1_master_mme: "Tahun 1: 3,720",
+
+master_marc: "Sarjana Seni Bina (M.ARC)",
+master_marc_duration: "2 Tahun",
+year_1_master_marc: "Tahun 1: 2,556",
+year_2_master_marc: "Tahun 2: 1,164",
+
+master_arch_project_mgmt: "Sarjana Pengurusan Projek Seni Bina",
+master_arch_project_mgmt_duration: "2 Tahun",
+year_1_master_arch_project_mgmt: "Tahun 1: 2,556",
+year_2_master_arch_project_mgmt: "Tahun 2: 1,164",
+
+master_sport_studies_research: "Sarjana Pengajian Sukan (Penyelidikan)",
+master_sport_studies_research_duration: "2 Tahun",
+year_1_master_sport_studies_research: "Tahun 1: 2,556",
+year_2_master_sport_studies_research: "Tahun 2: 1,164",
+
+master_creative_industries_comm: "Sarjana Industri Kreatif dan Komunikasi",
+master_creative_industries_comm_duration: "1 Tahun",
+year_1_master_creative_industries_comm: "Tahun 1: 3,720",
+
+
+// DOCTOR PROGRAMS – ML
+
+doctor_phdba: "Doktor Falsafah dalam Pentadbiran Perniagaan",
+doctor_phdba_year_1: "Tahun 1: 2,889",
+doctor_phdba_year_2: "Tahun 2: 3,156",
+doctor_phdba_year_3: "Tahun 3: 1,914",
+
+doctor_dba: "Doktor Pentadbiran Perniagaan",
+doctor_dba_year_1: "Tahun 1: 2,889",
+doctor_dba_year_2: "Tahun 2: 3,156",
+doctor_dba_year_3: "Tahun 3: 3,048",
+
+doctor_phd_design: "Doktor Falsafah dalam Reka Bentuk",
+doctor_phd_design_year_1: "Tahun 1: 2,889",
+doctor_phd_design_year_2: "Tahun 2: 3,156",
+doctor_phd_design_year_3: "Tahun 3: 1,914",
+
+doctor_phd_edu: "Doktor Falsafah dalam Pendidikan",
+doctor_phd_edu_year_1: "Tahun 1: 2,889",
+doctor_phd_edu_year_2: "Tahun 2: 3,156",
+doctor_phd_edu_year_3: "Tahun 3: 1,914",
+
+doctor_phd_it: "Doktor Falsafah dalam Teknologi Maklumat",
+doctor_phd_it_year_1: "Tahun 1: 2,888",
+doctor_phd_it_year_2: "Tahun 2: 3,155",
+doctor_phd_it_year_3: "Tahun 3: 2,800",
+
+doctor_edu: "Doktor Pendidikan",
+doctor_edu_year_1: "Tahun 1: 2,889",
+doctor_edu_year_2: "Tahun 2: 3,156",
+doctor_edu_year_3: "Tahun 3: 1,914",
+
+doctor_phd_performing: "Doktor Falsafah dalam Seni Persembahan",
+doctor_phd_performing_year_1: "Tahun 1: 2,888",
+doctor_phd_performing_year_2: "Tahun 2: 3,155",
+doctor_phd_performing_year_3: "Tahun 3: 2,453",
+
+doctor_phd_sport: "Doktor Falsafah dalam Pengajian Sukan",
+doctor_phd_sport_year_1: "Tahun 1: 2,888",
+doctor_phd_sport_year_2: "Tahun 2: 3,155",
+doctor_phd_sport_year_3: "Tahun 3: 2,453",
+
+doctor_phd_built: "Doktor Falsafah dalam Persekitaran Binaan",
+doctor_phd_built_year_1: "Tahun 1: 2,888",
+doctor_phd_built_year_2: "Tahun 2: 3,155",
+doctor_phd_built_year_3: "Tahun 3: 2,800",
+
+// PAGE 3
+student_type: "Pilih Jenis Pelajar",
+international: "Pelajar Antarabangsa",
+local: "Pelajar Tempatan (Malaysia)",
+back: "⬅ Kembali",
+
+// PAGE 4
+form_text: "Sila isi maklumat peribadi anda di bawah:",
+submit: "Hantar",
+
+// PAGE 5
+scan_qr: "Imbas Kod QR Rasmi City University",
+qr_text: "Pendaftaran dikendalikan terus oleh kakitangan City University.",
+done: "Selesai",
+
+// PAGE 6
+thanks: "Terima Kasih 🤝",
+received: "Permohonan anda telah diterima.",
+start: "Kembali ke Mula",
+  }
+};
+
+
+</script>
+
+<script>
+// PAGE NAVIGATION
+function showPage(id) {
+  ['page1','page2','page3','page4','page5','thankYouPage'].forEach(p => {
+    const page = document.getElementById(p);
+    if (page) page.classList.add('hidden');
+  });
+  const current = document.getElementById(id);
+  if (current) current.classList.remove('hidden');
+  localStorage.setItem('currentPage', id);
+}
+
+// ===============================
+// LANGUAGE SWITCH
+// ===============================
+function setLang(lang) {
+  localStorage.setItem('selectedLang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang]?.[key]) {
+      el.innerText = translations[lang][key];
+    }
+  });
+}
+
+// STUDENT TYPE & QR
+let studentType = "";
+function selectStudent(type) {
+  studentType = type;
+  const title = document.getElementById("studentTitle4");
+  if (title) title.innerText = type === "International" ? "International Student" : "Local (Malaysian) Student";
+  showPage("page4");
+}
+
+function showCorrectQR() {
+  const intlQR = document.getElementById("qrInternational");
+  const localQR = document.getElementById("qrLocal");
+  if (!intlQR || !localQR) return;
+  intlQR.classList.add("hidden");
+  localQR.classList.add("hidden");
+  if (studentType === "International") intlQR.classList.remove("hidden");
+  else localQR.classList.remove("hidden");
+}
+
+// FORM SUBMISSION → GOOGLE SHEET (REPLACED WITH SMALL WEBSITE WORKING VERSION)
+document.addEventListener("DOMContentLoaded", () => {
+  const savedPage = localStorage.getItem('currentPage');
+  if (savedPage && document.getElementById(savedPage)) showPage(savedPage);
+
+  const form = document.getElementById("personalForm");
+  if (!form) return;
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const file = document.getElementById("image").files[0];
+    const reader = new FileReader();
+
+    reader.onload = function() {
+      const data = {
+        studentType,  // include student type
+        name: form.name.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        image: reader.result
+      };
+
+      fetch("https://script.google.com/macros/s/AKfycby6prrEVZuUdcoX_gmcgcaDI6IJxDfSoQduueZ0Nr4NC0ZBNFjK0PKLbAy2Hc_hMgiw/exec", {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+      .then(() => {
+        alert("Submitted successfully");
+        form.reset();
+        showCorrectQR();
+        showPage("page5");
+      })
+      .catch(err => {
+        console.error(err);
+        alert("Submission failed. Please try again.");
+      });
+    };
+
+    if (file) reader.readAsDataURL(file);
+    else reader.onload();
+  });
+});
+
+// IMAGE OVERLAY
+function openImage(img) {
+  const overlay = document.getElementById("imageOverlay");
+  const overlayImg = document.getElementById("overlayImage");
+  overlayImg.src = img.src;
+  overlay.style.display = "flex";
+}
+
+function closeImage() {
+  document.getElementById("imageOverlay").style.display = "none";
+}
+
+function togglePage2Section(sectionId, el) {
+  // hide all sections
+  document.querySelectorAll('.page2-section').forEach(sec => {
+    sec.classList.add('hidden');
+  });
+
+  // remove active state
+  document.querySelectorAll('.toggle-box').forEach(box => {
+    box.classList.remove('active');
+  });
+
+  // show selected section
+  const section = document.getElementById(sectionId);
+  if (section) section.classList.remove('hidden');
+
+  // mark clicked tab active
+  if (el) el.classList.add('active');
+}
+
+let openTable = null;
+let isSwitching = false;
+
+function toggleTable(tableId) {
+  if (isSwitching) return; // prevent rapid spam clicks
+  isSwitching = true;
+
+  const target = document.getElementById(tableId);
+  if (!target) {
+    isSwitching = false;
+    return;
+  }
+
+  // Same table clicked → close it
+  if (openTable === target) {
+    target.classList.add('hidden');
+    openTable = null;
+    isSwitching = false;
+    return;
+  }
+
+  // Close currently open table (only ONE)
+  if (openTable) {
+    openTable.classList.add('hidden');
+  }
+
+  // Open new table
+  target.classList.remove('hidden');
+  openTable = target;
+
+  // allow next click after repaint
+  requestAnimationFrame(() => {
+    isSwitching = false;
+  });
+}
+
+</script>
+
+</body>
+</html>
